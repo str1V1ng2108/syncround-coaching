@@ -6,8 +6,8 @@ window.SITE_CONFIG = {
   // Ссылки (пока пустые заглушки — просто вставь свои URL, когда будешь готов)
   links: {
     funpay: "https://funpay.com/users/21915006/",
-    telegram: "",   // например: "https://t.me/your_username"
-    discord: "",    // например: "https://discord.gg/your_invite"
+    telegram: "https://t.me/SyncRound",   // например: "https://t.me/your_username"
+    discord: "https://discord.com/users/278198692421566464",    // например: "https://discord.gg/your_invite"
     youtube: ""     // например: "https://www.youtube.com/playlist?list=PLA3MsC1b9ETkTGeR9K_0csAcgPxbTMK6C"
   },
   // ID готового 2-минутного промо-видео на YouTube (когда смонтируешь и зальёшь, вставь сюда ID, например "dQw4w9WgXcQ")
