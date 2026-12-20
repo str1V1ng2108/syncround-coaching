@@ -1,0 +1,270 @@
+(() => {
+  const CFG = window.SITE_CONFIG || {};
+  const ALL_HOURS = CFG.allHours || ["12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00"];
+
+  // Fallback расписание (если открыть index.html напрямую с диска без локального сервера)
+  const FALLBACK_SLOTS = {
+    timezoneLabel: "МСК (UTC+3)",
+    weeklyTemplate: {
+      "1": ["13:00", "15:00", "17:00", "19:00", "21:00"],
+      "2": ["12:00", "14:00", "18:00", "20:00", "22:00"],
+      "3": ["13:00", "16:00", "18:00", "20:00", "21:00"],
+      "4": ["12:00", "15:00", "17:00", "19:00", "22:00"],
+      "5": ["14:00", "16:00", "18:00", "20:00"],
+      "6": ["12:00", "14:00", "16:00", "19:00", "21:00"],
+      "0": ["13:00", "15:00", "17:00", "19:00", "21:00"]
+    },
+    dateOverrides: {}
+  };
+
+  // 1. Mobile burger menu
+  const burgerBtn = document.getElementById("burgerBtn");
+  const navLinks = document.getElementById("navLinks");
+  if (burgerBtn && navLinks) {
+    burgerBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+  }
+
+  // 2. Promo YouTube embed (если указан promoYoutubeId в config.js)
+  if (CFG.promoYoutubeId) {
+    const box = document.getElementById("promoVideoBox");
+    if (box) {
+      box.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(CFG.promoYoutubeId)}" title="Промо-видео тренера str1V1ng" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    }
+  }
+
+  // 3. Footer links hydration
+  document.querySelectorAll("#footerLinks a[data-link]").forEach(a => {
+    const key = a.dataset.link;
+    const url = CFG.links && CFG.links[key];
+    if (url) {
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.classList.remove("link-soon");
+      a.textContent = a.textContent.replace(" (скоро)", "");
+    } else {
+      a.addEventListener("click", e => e.preventDefault());
+    }
+  });
+
+  // 4. Format category tabs
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const views = {
+    all: document.getElementById("formatsMain"),
+    base: document.getElementById("formatsBase"),
+    maps: document.getElementById("formatsMaps")
+  };
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      tabBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filter = btn.dataset.filter;
+      Object.entries(views).forEach(([k, el]) => {
+        if (el) el.classList.toggle("hidden", k !== filter);
+      });
+    });
+  });
+
+  // 5. Select course button -> scroll to booking + set dropdown
+  const courseSelect = document.getElementById("fCourse");
+  document.querySelectorAll(".select-course-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.course;
+      if (courseSelect && val) {
+        let matched = Array.from(courseSelect.options).find(o => o.value === val);
+        if (!matched) {
+          const opt = new Option(val, val, true, true);
+          courseSelect.add(opt);
+        } else {
+          courseSelect.value = val;
+        }
+      }
+      document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  // 6. Accordions (Program & FAQ)
+  document.querySelectorAll(".acc-trigger").forEach(trigger => {
+    trigger.addEventListener("click", () => {
+      const item = trigger.closest(".acc-item");
+      item.classList.toggle("open");
+    });
+  });
+
+  // 7. Available Slots Window (7 days ahead, MSK)
+  const DAYS_SHORT = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+  const MONTHS_SHORT = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+
+  let slotsData = FALLBACK_SLOTS;
+  let activeDayIso = null;
+  let selectedSlot = null;
+
+  const daysStrip = document.getElementById("daysStrip");
+  const hoursGrid = document.getElementById("hoursGrid");
+  const slotBanner = document.getElementById("selectedSlotBanner");
+  const slotHidden = document.getElementById("fSlotValue");
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function toIso(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+
+  function getUpcomingDays(count = 7) {
+    const out = [];
+    const now = new Date();
+    for (let i = 0; i < count; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      out.push({
+        iso: toIso(d),
+        dow: String(d.getDay()),
+        shortDay: i === 0 ? "Сегодня" : DAYS_SHORT[d.getDay()],
+        label: `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`
+      });
+    }
+    return out;
+  }
+
+  function getFreeHoursForDay(dayObj) {
+    if (slotsData.dateOverrides && Object.prototype.hasOwnProperty.call(slotsData.dateOverrides, dayObj.iso)) {
+      return slotsData.dateOverrides[dayObj.iso] || [];
+    }
+    return (slotsData.weeklyTemplate && slotsData.weeklyTemplate[dayObj.dow]) || [];
+  }
+
+  function renderSlots() {
+    const days = getUpcomingDays(7);
+    if (!activeDayIso) activeDayIso = days[0].iso;
+
+    daysStrip.innerHTML = "";
+    days.forEach(d => {
+      const freeHours = getFreeHoursForDay(d);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "day-btn" + (d.iso === activeDayIso ? " active" : "");
+      btn.innerHTML = `<small>${d.shortDay}</small><strong>${d.label}</strong><span class="day-count">${freeHours.length} окн.</span>`;
+      btn.addEventListener("click", () => {
+        activeDayIso = d.iso;
+        renderSlots();
+      });
+      daysStrip.appendChild(btn);
+    });
+
+    const currentDay = days.find(d => d.iso === activeDayIso) || days[0];
+    const freeSet = new Set(getFreeHoursForDay(currentDay));
+
+    hoursGrid.innerHTML = "";
+    ALL_HOURS.forEach(hour => {
+      const isFree = freeSet.has(hour);
+      const slotKey = `${currentDay.label} (${currentDay.shortDay}), ${hour} МСК`;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = hour;
+      btn.className = "hour-btn " + (isFree ? "free" : "busy");
+      if (selectedSlot === slotKey) btn.classList.add("selected");
+      if (!isFree) {
+        btn.disabled = true;
+        btn.title = "Время недоступно";
+      } else {
+        btn.addEventListener("click", () => {
+          selectedSlot = slotKey;
+          slotHidden.value = slotKey;
+          slotBanner.textContent = `Выбран слот: ${slotKey}`;
+          slotBanner.classList.add("has-slot");
+          renderSlots();
+        });
+      }
+      hoursGrid.appendChild(btn);
+    });
+  }
+
+  // Загружаем живые слоты из Google Apps Script (если указан telegramWebhookUrl), иначе из slots.json
+  const slotsSourceUrl = (CFG.telegramWebhookUrl && CFG.telegramWebhookUrl.includes("script.google.com"))
+    ? `${CFG.telegramWebhookUrl}${CFG.telegramWebhookUrl.includes("?") ? "&" : "?"}t=${Date.now()}`
+    : "slots.json";
+
+  fetch(slotsSourceUrl, { cache: "no-store" })
+    .then(r => (r.ok ? r.json() : FALLBACK_SLOTS))
+    .then(data => {
+      if (data && data.weeklyTemplate) slotsData = data;
+      renderSlots();
+    })
+    .catch(() => {
+      fetch("slots.json", { cache: "no-store" })
+        .then(r => (r.ok ? r.json() : FALLBACK_SLOTS))
+        .then(d => { if (d && d.weeklyTemplate) slotsData = d; renderSlots(); })
+        .catch(() => renderSlots());
+    });
+
+  // 8. Booking Form Submission -> Telegram Webhook (or safe fallback)
+  const form = document.getElementById("bookingForm");
+  const statusBox = document.getElementById("formStatus");
+  const submitBtn = document.getElementById("submitBtn");
+
+  if (form) {
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const payload = {
+        contact: document.getElementById("fContact").value.trim(),
+        faceit: document.getElementById("fFaceit").value.trim(),
+        course: document.getElementById("fCourse").value,
+        payment: document.getElementById("fPayment").value,
+        slot: slotHidden.value || "Не выбран (подберём в личке)",
+        comment: document.getElementById("fComment").value.trim() || "—",
+        createdAt: new Date().toLocaleString("ru-RU")
+      };
+
+      const textSummary = [
+        "🔥 Новая заявка — SyncRound Coaching",
+        `👤 Контакт: ${payload.contact}`,
+        `🎯 FACEIT / Ранг: ${payload.faceit}`,
+        `📚 Курс: ${payload.course}`,
+        `🗓 Слот: ${payload.slot}`,
+        `💳 Оплата: ${payload.payment}`,
+        `💬 Комментарий: ${payload.comment}`
+      ].join("\n");
+
+      statusBox.className = "form-status";
+
+      if (CFG.telegramWebhookUrl) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Отправляем...";
+        try {
+          const isGoogleScript = CFG.telegramWebhookUrl.includes("script.google.com");
+          if (isGoogleScript) {
+            await fetch(CFG.telegramWebhookUrl, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ ...payload, text: textSummary })
+            });
+          } else {
+            const res = await fetch(CFG.telegramWebhookUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ ...payload, text: textSummary })
+            });
+            if (!res.ok) throw new Error("Webhook error");
+          }
+          statusBox.classList.add("ok");
+          statusBox.innerHTML = "✅ <strong>Заявка отправлена!</strong> Александр свяжется с тобой в ближайшее время для подтверждения слота.";
+          form.reset();
+          selectedSlot = null;
+          slotHidden.value = "";
+          slotBanner.textContent = "Слот не выбран — кликни на свободное время слева";
+          slotBanner.classList.remove("has-slot");
+          renderSlots();
+        } catch (err) {
+          statusBox.classList.add("warn");
+          statusBox.innerHTML = `⚠️ Не удалось отправить автоматически. Скопируй заявку и напиши тренеру на <a href="${CFG.links.funpay}" target="_blank" style="text-decoration:underline;color:#ff8224;">FunPay</a>.`;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Отправить заявку";
+        }
+      } else {
+        // Если вебхук ещё не подключен — копируем заявку в буфер обмена и показываем статус
+        try { await navigator.clipboard.writeText(textSummary); } catch (_) {}
+        statusBox.classList.add("warn");
+        statusBox.innerHTML = `✅ <strong>Заявка сформирована и скопирована в буфер!</strong><br>Пока Telegram-бот подключается, просто отправь скопированный текст тренеру на <a href="${CFG.links.funpay}" target="_blank" style="text-decoration:underline;color:#ff8224;">FunPay</a>.`;
+      }
+    });
+  }
+})();
