@@ -218,7 +218,9 @@
   if (form) {
     form.addEventListener("submit", async e => {
       e.preventDefault();
+      const bookingId = "B" + Date.now();
       const payload = {
+        id: bookingId,
         contact: document.getElementById("fContact").value.trim(),
         faceit: document.getElementById("fFaceit").value.trim(),
         course: document.getElementById("fCourse").value,
@@ -263,7 +265,11 @@
             if (!res.ok) throw new Error("Webhook error");
           }
           statusBox.classList.add("ok");
-          statusBox.innerHTML = "✅ <strong>Заявка отправлена!</strong> Слот временно забронирован за тобой — Александр скоро напишет для подтверждения.";
+          const botName = CFG.telegramBotUsername || "TimeTable_coachingBot";
+          const tgDeepLink = `https://t.me/${encodeURIComponent(botName)}?start=${encodeURIComponent(bookingId)}`;
+          statusBox.innerHTML = `✅ <strong>Заявка отправлена!</strong> Слот временно забронирован за тобой.` +
+            `<div style="margin-top:10px;"><a href="${tgDeepLink}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="display:inline-flex;">🔔 Получить подтверждение в Telegram</a></div>` +
+            `<div style="margin-top:6px;font-size:0.78rem;opacity:0.85;">Нажми кнопку и «Запустить» в боте — он сразу пришлёт уведомление, как только тренер подтвердит слот.</div>`;
           if (selectedSlotDate && selectedSlotTime) {
             slotsData.bookedSlots = slotsData.bookedSlots || [];
             slotsData.bookedSlots.push({ date: selectedSlotDate, time: selectedSlotTime, status: "pending" });
