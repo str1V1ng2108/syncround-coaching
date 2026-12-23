@@ -99,6 +99,8 @@
   let slotsData = FALLBACK_SLOTS;
   let activeDayIso = null;
   let selectedSlot = null;
+  let selectedSlotDate = "";
+  let selectedSlotTime = "";
 
   const daysStrip = document.getElementById("daysStrip");
   const hoursGrid = document.getElementById("hoursGrid");
@@ -124,10 +126,18 @@
   }
 
   function getFreeHoursForDay(dayObj) {
+    let base = [];
     if (slotsData.dateOverrides && Object.prototype.hasOwnProperty.call(slotsData.dateOverrides, dayObj.iso)) {
-      return slotsData.dateOverrides[dayObj.iso] || [];
+      base = slotsData.dateOverrides[dayObj.iso] || [];
+    } else {
+      base = (slotsData.weeklyTemplate && slotsData.weeklyTemplate[dayObj.dow]) || [];
     }
-    return (slotsData.weeklyTemplate && slotsData.weeklyTemplate[dayObj.dow]) || [];
+    const bookedForDay = new Set(
+      (slotsData.bookedSlots || [])
+        .filter(b => b.date === dayObj.iso)
+        .map(b => b.time)
+    );
+    return base.filter(h => !bookedForDay.has(h));
   }
 
   function renderSlots() {
@@ -166,6 +176,8 @@
       } else {
         btn.addEventListener("click", () => {
           selectedSlot = slotKey;
+          selectedSlotDate = currentDay.iso;
+          selectedSlotTime = hour;
           slotHidden.value = slotKey;
           slotBanner.textContent = `Выбран слот: ${slotKey}`;
           slotBanner.classList.add("has-slot");
@@ -184,7 +196,11 @@
   fetch(slotsSourceUrl, { cache: "no-store" })
     .then(r => (r.ok ? r.json() : FALLBACK_SLOTS))
     .then(data => {
-      if (data && data.weeklyTemplate) slotsData = data;
+      if (data && data.weeklyTemplate) {
+        slotsData = data;
+      } else if (data && Array.isArray(data.bookedSlots)) {
+        slotsData = { ...FALLBACK_SLOTS, bookedSlots: data.bookedSlots };
+      }
       renderSlots();
     })
     .catch(() => {
@@ -208,6 +224,8 @@
         course: document.getElementById("fCourse").value,
         payment: document.getElementById("fPayment").value,
         slot: slotHidden.value || "Не выбран (подберём в личке)",
+        slotDate: selectedSlotDate,
+        slotTime: selectedSlotTime,
         comment: document.getElementById("fComment").value.trim() || "—",
         createdAt: new Date().toLocaleString("ru-RU")
       };
@@ -245,9 +263,15 @@
             if (!res.ok) throw new Error("Webhook error");
           }
           statusBox.classList.add("ok");
-          statusBox.innerHTML = "✅ <strong>Заявка отправлена!</strong> Александр свяжется с тобой в ближайшее время для подтверждения слота.";
+          statusBox.innerHTML = "✅ <strong>Заявка отправлена!</strong> Слот временно забронирован за тобой — Александр скоро напишет для подтверждения.";
+          if (selectedSlotDate && selectedSlotTime) {
+            slotsData.bookedSlots = slotsData.bookedSlots || [];
+            slotsData.bookedSlots.push({ date: selectedSlotDate, time: selectedSlotTime, status: "pending" });
+          }
           form.reset();
           selectedSlot = null;
+          selectedSlotDate = "";
+          selectedSlotTime = "";
           slotHidden.value = "";
           slotBanner.textContent = "Слот не выбран — кликни на свободное время слева";
           slotBanner.classList.remove("has-slot");
