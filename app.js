@@ -110,16 +110,32 @@
   function pad(n) { return String(n).padStart(2, "0"); }
   function toIso(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
 
+  function getMskDateParts(offsetDays = 0) {
+    // Вычисляем текущую дату строго в часовом поясе Europe/Moscow (UTC+3), независимо от страны ученика
+    const mskNow = new Date(Date.now() + offsetDays * 86400000);
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Moscow",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(mskNow);
+    const y = Number(parts.find(p => p.type === "year").value);
+    const m = Number(parts.find(p => p.type === "month").value);
+    const d = Number(parts.find(p => p.type === "day").value);
+    const iso = `${y}-${pad(m)}-${pad(d)}`;
+    const dow = new Date(Date.UTC(y, m - 1, d, 12, 0, 0)).getUTCDay();
+    return { iso, dow, day: d, month: m - 1 };
+  }
+
   function getUpcomingDays(count = 7) {
     const out = [];
-    const now = new Date();
     for (let i = 0; i < count; i++) {
-      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      const p = getMskDateParts(i);
       out.push({
-        iso: toIso(d),
-        dow: String(d.getDay()),
-        shortDay: i === 0 ? "Сегодня" : DAYS_SHORT[d.getDay()],
-        label: `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`
+        iso: p.iso,
+        dow: String(p.dow),
+        shortDay: i === 0 ? "Сегодня" : DAYS_SHORT[p.dow],
+        label: `${p.day} ${MONTHS_SHORT[p.month]}`
       });
     }
     return out;
@@ -229,7 +245,11 @@
         slotDate: selectedSlotDate,
         slotTime: selectedSlotTime,
         comment: document.getElementById("fComment").value.trim() || "—",
-        createdAt: new Date().toLocaleString("ru-RU")
+        createdAt: new Intl.DateTimeFormat("ru-RU", {
+          timeZone: "Europe/Moscow",
+          day: "2-digit", month: "2-digit", year: "numeric",
+          hour: "2-digit", minute: "2-digit"
+        }).format(new Date()) + " МСК"
       };
 
       const textSummary = [
