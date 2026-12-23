@@ -15,6 +15,7 @@ window.SITE_CONFIG = {
   // URL твоего серверного вебхука (Cloudflare Worker / Yandex Cloud Function) для отправки заявок в Telegram-бота
   // Не вставляй сюда напрямую токен Telegram-бота! Подробная инструкция в DEPLOY_AND_TG_BOT.md
   telegramWebhookUrl: "https://script.google.com/macros/s/AKfycbxDk_nP7lr60eVziY90p9uuVpBrtbRMx7A23U0-9U5QjNuYE8U7OTrvlCRfYjZwQPRVpg/exec",
+  telegramBotUsername: "TimeTable_coachingBot",
   // Все часы сетки (последний слот 22:00 заканчивается в 23:00 МСК)
   allHours: ["12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00"]
 };
