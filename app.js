@@ -17,6 +17,15 @@
     dateOverrides: {}
   };
 
+  // 0. Захват UTM-меток из URL (сохраняем в sessionStorage на время визита)
+  const urlParams = new URLSearchParams(window.location.search);
+  const utmSource = urlParams.get("utm_source");
+  const utmCampaign = urlParams.get("utm_campaign");
+  if (utmSource || utmCampaign) {
+    sessionStorage.setItem("sr_utm", [utmSource, utmCampaign].filter(Boolean).join(" / "));
+  }
+  const savedUtm = sessionStorage.getItem("sr_utm") || "";
+
   // 1. Mobile burger menu
   const burgerBtn = document.getElementById("burgerBtn");
   const navLinks = document.getElementById("navLinks");
@@ -244,6 +253,7 @@
         slot: slotHidden.value || "Не выбран (подберём в личке)",
         slotDate: selectedSlotDate,
         slotTime: selectedSlotTime,
+        source: savedUtm ? `Сайт (${savedUtm})` : "Сайт",
         comment: document.getElementById("fComment").value.trim() || "—",
         createdAt: new Intl.DateTimeFormat("ru-RU", {
           timeZone: "Europe/Moscow",
@@ -259,6 +269,7 @@
         `📚 Курс: ${payload.course}`,
         `🗓 Слот: ${payload.slot}`,
         `💳 Оплата: ${payload.payment}`,
+        `📍 Источник: ${payload.source}`,
         `💬 Комментарий: ${payload.comment}`
       ].join("\n");
 
