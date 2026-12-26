@@ -106,19 +106,38 @@
     </div>
   </section>
 
-  <!-- INTERACTIVE SHOWCASE STRIP -->
+  <!-- INTERACTIVE SHOWCASE STRIP (MICRO + 3D MACRO) -->
   <div class="teaser-bar">
-    <div class="container">
-      <button type="button" class="teaser-card teaser-single" id="openDemoBtn" aria-haspopup="dialog" aria-controls="demoModal">
+    <div class="container teaser-dual">
+      <button type="button" class="teaser-card" id="openDemoBtn" aria-haspopup="dialog" aria-controls="demoModal">
         <div class="teaser-preview" aria-hidden="true">
           <img src="demo-scene.jpg" alt="" class="teaser-thumb" onerror="this.style.display='none'">
           <span class="teaser-play"><svg class="ico" aria-hidden="true"><use href="#ico-play"/></svg></span>
         </div>
         <div class="teaser-copy">
-          <span class="teaser-kicker">ИНТЕРАКТИВНЫЙ МИНИ-РАЗБОР • 3 ШАГА</span>
-          <strong>Выход под два угла — как нарезать «ёлочкой»</strong>
+          <span class="teaser-kicker">МИКРА • 3 ШАГА</span>
+          <strong>Выход под два угла — нарезка «ёлочкой»</strong>
         </div>
         <span class="teaser-go">Открыть <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></span>
+      </button>
+
+      <button type="button" class="teaser-card" id="open3dBtn" aria-haspopup="dialog" aria-controls="tactic3dModal">
+        <div class="teaser-preview" aria-hidden="true">
+          <svg viewBox="0 0 120 68" fill="none">
+            <rect width="120" height="68" fill="#141414"/>
+            <polygon points="18,46 60,26 102,46 60,62" fill="#1e1e1e" stroke="#333"/>
+            <circle cx="44" cy="40" r="9" fill="#ff560e" fill-opacity="0.22" stroke="#ff560e" stroke-width="1.4"/>
+            <circle cx="76" cy="38" r="8" fill="#ef4444" fill-opacity="0.2" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <path d="M26 52 Q52 14 76 38" stroke="#ff560e" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="8" y="16" fill="#ff560e" font-family="JetBrains Mono" font-size="9" font-weight="700">3D</text>
+          </svg>
+          <span class="teaser-play"><svg class="ico" aria-hidden="true"><use href="#ico-play"/></svg></span>
+        </div>
+        <div class="teaser-copy">
+          <span class="teaser-kicker">МАКРО 3D • MOUZ vs FaZe</span>
+          <strong>Inferno B — изоляция зон гранатами</strong>
+        </div>
+        <span class="teaser-go">3D-сцена <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></span>
       </button>
     </div>
   </div>
@@ -863,6 +882,11 @@
       <strong id="demoStepTitle"></strong>
       <p id="demoStepDesc"></p>
     </div>
+  </dialog>
+
+  <!-- 3D TACTICAL MODAL ("INFERNO B — ИЗОЛЯЦИЯ ЗОН") -->
+  <dialog class="tactic3d-modal" id="tactic3dModal" aria-label="3D-разбор выхода на B на Inferno">
+    <iframe id="tactic3dFrame" title="SyncRound 3D — Inferno B (MOUZ vs FaZe)" src="about:blank" allowfullscreen></iframe>
   </dialog>
 
   <script src="config.js"></script>
