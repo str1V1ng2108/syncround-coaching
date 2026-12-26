@@ -460,16 +460,16 @@
 
   const DEMO_STEPS = [
     {
-      title: "01. Ошибка: широкий выход сразу под Фонтан/Тёмную и Гробы",
-      desc: "Ты вываливаешься на открытое пространство, где тебя одновременно встречают и Фонтан / Тёмная (01), и Гробы (02). Даже с сильным аимом перестрелять кроссфайр вдвоём невозможно — это ошибка геометрии."
+      title: "01. Ошибка: широкий выход сразу под Гробы и Фонтан/Тёмную",
+      desc: "Ты вываливаешься на открытое пространство, где тебя одновременно встречают и Гробы (01), и Фонтан / Тёмная (02). Даже с сильным аимом перестрелять кроссфайр вдвоём невозможно — это ошибка геометрии."
     },
     {
-      title: "02. Изолируем Фонтан / Тёмную («ёлочка»)",
-      desc: "Делаем короткий стрейф строго через A/D, оставляя Гробы (02) закрытыми за углом. Прицел уже стоит на уровне головы у Фонтана / Тёмной (01) — чистая дуэль 1-на-1."
+      title: "02. Первый стрейф — открываемся только под Гробы (01)",
+      desc: "Делаем короткий стрейф строго через A/D и изолируем Гробы (01), оставляя Фонтан и Тёмную (02) полностью закрытыми за левой стеной. Прицел уже на уровне головы — чистая дуэль 1-на-1."
     },
     {
-      title: "03. Сбрасываем и добираем Гробы",
-      desc: "После проверки Фонтана и Тёмной (01) делаем следующий шаг нарезки: переводим преэйм вправо и забираем Гробы (02) с чётким контр-стрейфом, не подставляясь под лишние углы."
+      title: "03. Второй стрейф — добираем Фонтан и Тёмную (02)",
+      desc: "После зачистки Гробов (01) делаем следующий шаг нарезки «ёлочкой»: переводим преэйм влево и забираем Фонтан / Тёмную (02) с чётким контр-стрейфом, не подставляясь под лишние углы."
     }
   ];
 
@@ -493,5 +493,23 @@
     demoModal.addEventListener("click", e => { if (e.target === demoModal) demoModal.close(); });
     demoStepBtns.forEach(b => b.addEventListener("click", () => setDemoStep(Number(b.dataset.step))));
     demoNextBtn?.addEventListener("click", () => setDemoStep(demoStep + 1));
+  }
+
+  // 10. 3D Tactical Modal ("Inferno B — Изоляция зон")
+  const tactic3dModal = document.getElementById("tactic3dModal");
+  const open3dBtn = document.getElementById("open3dBtn");
+  const tactic3dFrame = document.getElementById("tactic3dFrame");
+  if (tactic3dModal && open3dBtn && tactic3dFrame) {
+    open3dBtn.addEventListener("click", () => {
+      if (tactic3dFrame.getAttribute("src") === "about:blank") {
+        tactic3dFrame.setAttribute("src", "inferno-b.html");
+      }
+      if (typeof tactic3dModal.showModal === "function") tactic3dModal.showModal();
+      else tactic3dModal.setAttribute("open", "");
+    });
+    tactic3dModal.addEventListener("click", e => { if (e.target === tactic3dModal) tactic3dModal.close(); });
+    window.addEventListener("message", e => {
+      if (e.data === "syncround:close" && tactic3dModal.open) tactic3dModal.close();
+    });
   }
 })();
