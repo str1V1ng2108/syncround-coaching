@@ -3,11 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
   <title>SyncRound Coaching — Тренер по CS2 Александр «str1V1ng»</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+  <link rel="shortcut icon" href="favicon.ico">
   <meta name="description" content="Системное обучение CS2 от капитана ESEA и игрока 2800 ELO Александра str1V1ng: аим, движение, коммуникация, дефолты по картам и разбор демок.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
@@ -23,74 +27,66 @@
   <noscript><div><img src="https://mc.yandex.ru/watch/115540761" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <!-- /Yandex.Metrika counter -->
 </head>
-<body>
+<body id="top">
+
+  <!-- SVG ICON SYMBOLS (ZERO EMOJI UI) -->
+  <svg class="svg-symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ico-out" viewBox="0 0 24 24"><path d="M4 20 20 4M7 4h13v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="ico-play" viewBox="0 0 24 24"><path d="M5 3.5 21 12 5 20.5Z" fill="currentColor"/></symbol>
+    <symbol id="ico-pause" viewBox="0 0 24 24"><path d="M7.5 4v16M16.5 4v16" stroke="currentColor" stroke-width="3.6"/></symbol>
+    <symbol id="ico-up" viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </svg>
 
   <!-- NAVBAR -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <span class="brand-dot"></span>
+        <img src="favicon.svg" alt="" width="26" height="26" class="brand-logo">
         <span class="brand-text">SyncRound <strong>Coaching</strong></span>
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="#pains">Проблемы</a>
-        <a href="#formats">Курсы</a>
+        <a href="#formats">Цены</a>
         <a href="#program">Методика</a>
-        <a href="#process">Как проходит</a>
+        <a href="#process">Процесс</a>
         <a href="#coach">О тренере</a>
+        <a href="#reviews">Отзывы</a>
         <a href="#booking">Слоты</a>
-        <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
-        <a href="#booking" class="btn btn-primary btn-sm">Записаться</a>
+        <a href="#booking" class="nav-cta">Записаться <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></a>
         <button class="burger" id="burgerBtn" aria-label="Меню">
-          <span></span><span></span><span></span>
+          <span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- 1. HERO -->
-  <section class="hero" id="top">
-    <div class="hero-glow"></div>
+  <!-- HERO (EDITORIAL ASYMMETRIC, NO FULL-SCREEN BG PHOTO) -->
+  <section class="hero">
     <div class="container hero-grid">
       <div class="hero-content">
-        <div class="eyebrow">
-          <span class="eyebrow-badge">SYNCROUND COACHING</span>
-          <span class="eyebrow-sub">Тренер Александр <strong>str1V1ng</strong></span>
-        </div>
-        <h1>Системное обучение CS2 — <span class="accent">от базы до понимания игры</span></h1>
+        <p class="eyebrow">Тренировки по CS2 — Александр str1V1ng</p>
+        <h1 class="display">Где ты<br>теряешь<br><span class="accent">раунды?</span></h1>
         <p class="hero-lead">
-          Учимся не просто «бить 1000 ботов», а выигрывать раунды головой: движение и геометрия, чистая коммуникация, дефолты по картам и разбор твоих реальных ошибок.
+          Разберём твои реальные ошибки в движении, геометрии, коммуникации и ротациях — без воды и токсичности, ровно под твой уровень.
         </p>
 
-        <div class="credentials-grid">
-          <div class="cred-card">
-            <span class="cred-val">2800 ELO</span>
-            <span class="cred-label">FACEIT рейтинг</span>
-          </div>
-          <div class="cred-card">
-            <span class="cred-val">5 сезонов</span>
-            <span class="cred-label">Капитан команды на ESEA</span>
-          </div>
-          <div class="cred-card">
-            <span class="cred-val">1 место</span>
-            <span class="cred-label">Победитель Киберлиги 6 сезон (2026)</span>
-          </div>
-          <div class="cred-card">
-            <span class="cred-val">7 курсов</span>
-            <span class="cred-label">Обучения с тренерами Insilio School</span>
-          </div>
+        <div class="hero-action">
+          <a href="#booking" class="btn btn-primary btn-lg">Выбрать время <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></a>
+          <div class="price-mini">~90 мин <span>/</span> от 350 ₽</div>
         </div>
 
-        <div class="hero-cta">
-          <a href="#booking" class="btn btn-primary btn-lg">Выбрать свободный слот</a>
-          <a href="#formats" class="btn btn-ghost btn-lg">Смотреть курсы и цены</a>
-        </div>
+        <dl class="hero-metrics">
+          <div><dt>2800 ELO</dt><dd>FACEIT</dd></div>
+          <div><dt>5 сезонов</dt><dd>Капитан ESEA</dd></div>
+          <div><dt>1 место</dt><dd>Киберлига 2026</dd></div>
+          <div><dt>7 курсов</dt><dd>Insilio School</dd></div>
+        </dl>
       </div>
 
       <div class="hero-media">
-        <div class="coach-frame">
+        <figure class="coach-frame">
           <img
             src="HMR_4390.jpg"
             alt="Тренер по CS2 Александр str1V1ng"
@@ -98,371 +94,460 @@
             onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='flex';"
           >
           <div class="photo-fallback" id="photoFallback" style="display:none;">
-            <div class="fallback-badge">images/HMR_4390.jpg</div>
-            <p>Положи фото <code>HMR_4390.jpg</code> в папку <code>site/images/</code> — оно автоматически появится здесь.</p>
+            <code>HMR_4390.jpg</code>
+            <p>Фото тренера подгрузится из корня репозитория.</p>
           </div>
-          <div class="coach-tag">
-            <span class="status-dot"></span>
-            <div>
-              <strong>Александр «str1V1ng»</strong>
-              <span>Индивидуально и для команд • Пн–Вс 12–23 МСК</span>
-            </div>
-          </div>
-        </div>
+          <figcaption class="coach-caption">
+            <strong>Александр «str1V1ng»</strong>
+            <span>Пн–Вс • 12:00–23:00 МСК</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- 2. PAINS ("УЗНАЁШЬ СЕБЯ?") WITH 4 CUSTOM SVG MICRO-SCHEMAS -->
-  <section class="section" id="pains">
+  <!-- INTERACTIVE DEMO TEASER STRIP -->
+  <button type="button" class="teaser-strip" id="openDemoBtn" aria-haspopup="dialog" aria-controls="demoModal">
+    <div class="container teaser-inner">
+      <div class="teaser-preview" aria-hidden="true">
+        <svg viewBox="0 0 120 68" fill="none">
+          <rect width="120" height="68" fill="#141414"/>
+          <path d="M0 50 L44 26 L44 68 Z" fill="#1f1f1f"/>
+          <path d="M120 48 L78 24 L78 68 Z" fill="#1b1b1b"/>
+          <circle cx="46" cy="34" r="10" stroke="#ff560e" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <circle cx="76" cy="30" r="7" stroke="#faf9f6" stroke-width="1.2" stroke-opacity="0.6"/>
+          <line x1="60" y1="24" x2="60" y2="44" stroke="#ff560e" stroke-width="1.5"/>
+          <line x1="50" y1="34" x2="70" y2="34" stroke="#ff560e" stroke-width="1.5"/>
+        </svg>
+        <span class="teaser-play"><svg class="ico" aria-hidden="true"><use href="#ico-play"/></svg></span>
+      </div>
+      <div class="teaser-copy">
+        <span class="teaser-kicker">ИНТЕРАКТИВНЫЙ МИНИ-РАЗБОР • 3 ШАГА</span>
+        <strong>Выход под два угла — как нарезать «ёлочкой»</strong>
+      </div>
+      <svg class="teaser-wave" viewBox="0 0 260 44" aria-hidden="true">
+        <line x1="0" y1="22" x2="260" y2="22" stroke="#2f2f2f" stroke-width="1"/>
+        <path id="teaserWaveBars" stroke="#ff560e" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="teaser-go">Открыть <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></span>
+    </div>
+  </button>
+
+  <!-- 01. PAINS WITH 4 ARCHITECTURAL SVG MICRO-SCHEMAS -->
+  <section class="chapter" id="pains">
     <div class="container">
-      <div class="section-head">
-        <span class="section-kicker">ДИАГНОСТИКА</span>
-        <h2>Узнаёшь себя в одной из ситуаций?</h2>
-        <p>Большинство игроков месяцами крутятся на одном уровне не из-за «плохой реакции», а из-за системных пробелов.</p>
+      <div class="chapter-head split-head">
+        <div>
+          <p class="eyebrow"><span>01</span> Диагностика</p>
+          <h2 class="display">Узнаёшь себя?</h2>
+        </div>
+        <p class="head-sub">Большинство игроков месяцами крутятся на одном уровне не из-за «плохой реакции», а из-за 4 системных пробелов.</p>
       </div>
 
-      <div class="pains-grid">
-        <!-- Card 1: ELO Plateau -->
-        <article class="pain-card">
+      <div class="arch-grid cols-4">
+        <article class="arch-cell">
           <div class="micro-schema" aria-hidden="true">
-            <svg viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <line x1="20" y1="92" x2="205" y2="92" stroke="#2D313B" stroke-width="1.5"/>
-              <line x1="20" y1="18" x2="20" y2="92" stroke="#2D313B" stroke-width="1.5"/>
-              <line x1="20" y1="45" x2="205" y2="45" stroke="#2D313B" stroke-dasharray="4 4" stroke-width="1"/>
-              <path d="M24 85 L52 72 L78 52 L106 47 L135 50 L165 46 L198 48" stroke="#FF6B00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="104" y="34" width="96" height="24" rx="4" fill="#FF6B00" fill-opacity="0.12" stroke="#FF6B00" stroke-opacity="0.45" stroke-dasharray="3 3"/>
-              <circle cx="198" cy="48" r="4" fill="#FF6B00"/>
-              <text x="114" y="28" fill="#A0A6B4" font-family="JetBrains Mono" font-size="9">ПЛАТО ELO</text>
+            <svg viewBox="0 0 220 110" fill="none">
+              <line x1="18" y1="92" x2="204" y2="92" stroke="#2c2c2c" stroke-width="1.2"/>
+              <line x1="18" y1="18" x2="18" y2="92" stroke="#2c2c2c" stroke-width="1.2"/>
+              <line x1="18" y1="46" x2="204" y2="46" stroke="#2c2c2c" stroke-dasharray="4 4" stroke-width="1"/>
+              <path d="M22 86 L50 72 L76 52 L106 47 L136 50 L166 46 L198 48" stroke="#ff560e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="104" y="34" width="96" height="24" fill="#ff560e" fill-opacity="0.09" stroke="#ff560e" stroke-opacity="0.5" stroke-dasharray="3 3"/>
+              <circle cx="198" cy="48" r="3.8" fill="#ff560e"/>
+              <text x="114" y="28" fill="#9a9894" font-family="JetBrains Mono" font-size="9">ПЛАТО ELO</text>
             </svg>
           </div>
           <h3>Застрял на одном ELO</h3>
-          <p>Играешь каждый день, а рейтинг болтается на месте: то серия побед, то резкий слив — и непонятно, что именно чинить.</p>
+          <p>Играешь каждый день, а рейтинг болтается на месте: серия побед, резкий слив — и непонятно, что именно чинить.</p>
         </article>
 
-        <!-- Card 2: Duel hit -->
-        <article class="pain-card">
+        <article class="arch-cell">
           <div class="micro-schema" aria-hidden="true">
-            <svg viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Cover walls -->
-              <rect x="18" y="64" width="26" height="30" rx="2" fill="#232730" stroke="#353B48"/>
-              <rect x="176" y="64" width="26" height="30" rx="2" fill="#232730" stroke="#353B48"/>
-              <!-- Player 1 (left - misses / gets hit) -->
-              <circle cx="62" cy="40" r="8" stroke="#E2E5EC" stroke-width="2"/>
-              <path d="M52 72 C52 57 72 57 72 72" stroke="#E2E5EC" stroke-width="2" stroke-linecap="round"/>
-              <!-- Hit burst on Player 1 -->
-              <path d="M62 27 L62 21 M71 31 L76 27 M53 31 L48 27" stroke="#FF6B00" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="62" cy="40" r="13" stroke="#FF6B00" stroke-width="1.5" stroke-dasharray="3 3"/>
-              <!-- Tracer line -->
-              <line x1="148" y1="40" x2="73" y2="40" stroke="#FF6B00" stroke-width="2" stroke-dasharray="6 4"/>
-              <polygon points="73,40 81,36 81,44" fill="#FF6B00"/>
-              <!-- Player 2 (right - shoots) -->
-              <circle cx="160" cy="40" r="8" fill="#FF6B00" fill-opacity="0.2" stroke="#FF6B00" stroke-width="2"/>
-              <path d="M150 72 C150 57 170 57 170 72" stroke="#FF6B00" stroke-width="2" stroke-linecap="round"/>
-              <text x="86" y="88" fill="#A0A6B4" font-family="JetBrains Mono" font-size="9">ПРОИГРЫШ ДУЭЛИ</text>
+            <svg viewBox="0 0 220 110" fill="none">
+              <rect x="18" y="64" width="26" height="30" fill="#181818" stroke="#333"/>
+              <rect x="176" y="64" width="26" height="30" fill="#181818" stroke="#333"/>
+              <circle cx="62" cy="40" r="8" stroke="#faf9f6" stroke-width="1.8"/>
+              <path d="M52 72 C52 57 72 57 72 72" stroke="#faf9f6" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M62 27 L62 21 M71 31 L76 27 M53 31 L48 27" stroke="#ff560e" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="62" cy="40" r="13" stroke="#ff560e" stroke-width="1.3" stroke-dasharray="3 3"/>
+              <line x1="148" y1="40" x2="73" y2="40" stroke="#ff560e" stroke-width="2" stroke-dasharray="6 4"/>
+              <polygon points="73,40 81,36 81,44" fill="#ff560e"/>
+              <circle cx="160" cy="40" r="8" fill="#ff560e" fill-opacity="0.2" stroke="#ff560e" stroke-width="1.8"/>
+              <path d="M150 72 C150 57 170 57 170 72" stroke="#ff560e" stroke-width="1.8" stroke-linecap="round"/>
+              <text x="84" y="88" fill="#9a9894" font-family="JetBrains Mono" font-size="9">ПРОИГРЫШ ДУЭЛИ</text>
             </svg>
           </div>
-          <h3>Проигрываешь дуэли на пустом месте</h3>
-          <p>Стреляешь раньше остановки, приседаешь с первой пули или пикаешь по диагонали — и получаешь в голову раньше, чем успеваешь навестись.</p>
+          <h3>Проигрываешь дуэли</h3>
+          <p>Стреляешь до остановки, приседаешь с первой пули или пикаешь по диагонали — и получаешь в голову раньше выстрела.</p>
         </article>
 
-        <!-- Card 3: Mirage-like map radar with tangled arrow -->
-        <article class="pain-card">
+        <article class="arch-cell">
           <div class="micro-schema" aria-hidden="true">
-            <svg viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Minimal Mirage-inspired radar -->
-              <rect x="24" y="14" width="172" height="82" rx="6" fill="#121419" stroke="#2D313B" stroke-width="1.5"/>
-              <!-- B site -->
-              <rect x="34" y="22" width="34" height="24" rx="2" fill="#1E222B" stroke="#363C4A"/>
-              <text x="47" y="37" fill="#788091" font-family="JetBrains Mono" font-size="10" font-weight="700">B</text>
-              <!-- Mid -->
-              <rect x="86" y="34" width="46" height="40" rx="2" fill="#1E222B" stroke="#363C4A"/>
-              <text x="99" y="57" fill="#788091" font-family="JetBrains Mono" font-size="9">MID</text>
-              <!-- A site -->
-              <rect x="150" y="60" width="36" height="26" rx="2" fill="#1E222B" stroke="#363C4A"/>
-              <text x="164" y="77" fill="#788091" font-family="JetBrains Mono" font-size="10" font-weight="700">A</text>
-              <!-- Tangled rotation arrow -->
-              <path d="M52 48 C58 76, 94 82, 102 58 C110 34, 76 28, 124 26 C158 24, 134 74, 162 72" stroke="#FF6B00" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-              <polygon points="166,72 157,67 158,76" fill="#FF6B00"/>
-              <text x="128" y="22" fill="#FF6B00" font-family="JetBrains Mono" font-size="10" font-weight="700">?</text>
+            <svg viewBox="0 0 220 110" fill="none">
+              <rect x="24" y="14" width="172" height="82" fill="#0d0d0d" stroke="#2c2c2c" stroke-width="1.2"/>
+              <rect x="34" y="22" width="34" height="24" fill="#171717" stroke="#333"/>
+              <text x="47" y="37" fill="#9a9894" font-family="JetBrains Mono" font-size="10" font-weight="700">B</text>
+              <rect x="86" y="34" width="46" height="40" fill="#171717" stroke="#333"/>
+              <text x="99" y="57" fill="#9a9894" font-family="JetBrains Mono" font-size="9">MID</text>
+              <rect x="150" y="60" width="36" height="26" fill="#171717" stroke="#333"/>
+              <text x="164" y="77" fill="#9a9894" font-family="JetBrains Mono" font-size="10" font-weight="700">A</text>
+              <path d="M52 48 C58 76, 94 82, 102 58 C110 34, 76 28, 124 26 C158 24, 134 74, 162 72" stroke="#ff560e" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <polygon points="166,72 157,67 158,76" fill="#ff560e"/>
+              <text x="128" y="22" fill="#ff560e" font-family="JetBrains Mono" font-size="10" font-weight="700">?</text>
             </svg>
           </div>
-          <h3>Теряешься на карте и в ротациях</h3>
+          <h3>Теряешься в ротациях</h3>
           <p>Непонятно, когда перетягиваться, как реагировать на потерю мида, где стоять на постпленте и как не вестись на фейки.</p>
         </article>
 
-        <!-- Card 4: 5 players and communication network -->
-        <article class="pain-card">
+        <article class="arch-cell">
           <div class="micro-schema" aria-hidden="true">
-            <svg viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Comms network lines -->
-              <line x1="110" y1="24" x2="54" y2="52" stroke="#FF6B00" stroke-opacity="0.55" stroke-width="1.5"/>
-              <line x1="110" y1="24" x2="166" y2="52" stroke="#FF6B00" stroke-opacity="0.55" stroke-width="1.5"/>
-              <line x1="54" y1="52" x2="166" y2="52" stroke="#363C4A" stroke-dasharray="3 3" stroke-width="1.5"/>
-              <line x1="54" y1="52" x2="78" y2="86" stroke="#FF6B00" stroke-opacity="0.55" stroke-width="1.5"/>
-              <line x1="166" y1="52" x2="142" y2="86" stroke="#FF6B00" stroke-opacity="0.55" stroke-width="1.5"/>
-              <line x1="78" y1="86" x2="142" y2="86" stroke="#FF6B00" stroke-opacity="0.55" stroke-width="1.5"/>
-              <line x1="110" y1="24" x2="78" y2="86" stroke="#363C4A" stroke-dasharray="3 3" stroke-width="1.2"/>
-              <line x1="110" y1="24" x2="142" y2="86" stroke="#363C4A" stroke-dasharray="3 3" stroke-width="1.2"/>
-              <!-- 5 player nodes -->
-              <circle cx="110" cy="24" r="9" fill="#FF6B00"/>
-              <text x="107" y="27" fill="#0B0C0E" font-family="JetBrains Mono" font-size="9" font-weight="700">1</text>
-              <circle cx="54" cy="52" r="8" fill="#1D2026" stroke="#F5F6F8" stroke-width="2"/>
-              <text x="51" y="55" fill="#F5F6F8" font-family="JetBrains Mono" font-size="9">2</text>
-              <circle cx="166" cy="52" r="8" fill="#1D2026" stroke="#F5F6F8" stroke-width="2"/>
-              <text x="163" y="55" fill="#F5F6F8" font-family="JetBrains Mono" font-size="9">3</text>
-              <circle cx="78" cy="86" r="8" fill="#1D2026" stroke="#F5F6F8" stroke-width="2"/>
-              <text x="75" y="89" fill="#F5F6F8" font-family="JetBrains Mono" font-size="9">4</text>
-              <circle cx="142" cy="86" r="8" fill="#1D2026" stroke="#F5F6F8" stroke-width="2"/>
-              <text x="139" y="89" fill="#F5F6F8" font-family="JetBrains Mono" font-size="9">5</text>
+            <svg viewBox="0 0 220 110" fill="none">
+              <line x1="110" y1="24" x2="54" y2="52" stroke="#ff560e" stroke-opacity="0.6" stroke-width="1.4"/>
+              <line x1="110" y1="24" x2="166" y2="52" stroke="#ff560e" stroke-opacity="0.6" stroke-width="1.4"/>
+              <line x1="54" y1="52" x2="166" y2="52" stroke="#333" stroke-dasharray="3 3" stroke-width="1.4"/>
+              <line x1="54" y1="52" x2="78" y2="86" stroke="#ff560e" stroke-opacity="0.6" stroke-width="1.4"/>
+              <line x1="166" y1="52" x2="142" y2="86" stroke="#ff560e" stroke-opacity="0.6" stroke-width="1.4"/>
+              <line x1="78" y1="86" x2="142" y2="86" stroke="#ff560e" stroke-opacity="0.6" stroke-width="1.4"/>
+              <circle cx="110" cy="24" r="9" fill="#ff560e"/>
+              <text x="107" y="27" fill="#090909" font-family="JetBrains Mono" font-size="9" font-weight="700">1</text>
+              <circle cx="54" cy="52" r="8" fill="#141414" stroke="#faf9f6" stroke-width="1.8"/>
+              <text x="51" y="55" fill="#faf9f6" font-family="JetBrains Mono" font-size="9">2</text>
+              <circle cx="166" cy="52" r="8" fill="#141414" stroke="#faf9f6" stroke-width="1.8"/>
+              <text x="163" y="55" fill="#faf9f6" font-family="JetBrains Mono" font-size="9">3</text>
+              <circle cx="78" cy="86" r="8" fill="#141414" stroke="#faf9f6" stroke-width="1.8"/>
+              <text x="75" y="89" fill="#faf9f6" font-family="JetBrains Mono" font-size="9">4</text>
+              <circle cx="142" cy="86" r="8" fill="#141414" stroke="#faf9f6" stroke-width="1.8"/>
+              <text x="139" y="89" fill="#faf9f6" font-family="JetBrains Mono" font-size="9">5</text>
             </svg>
           </div>
-          <h3>Хаос в команде или в войсе</h3>
-          <p>Все молчат или кричат лишнее, нет дефолтов, разменов и понимания ролей — раунды сливаются даже при хорошей стрельбе.</p>
+          <h3>Хаос в команде и войсе</h3>
+          <p>Все молчат или кричат лишнее, нет дефолтов, разменов и понимания ролей — раунды сливаются даже при сильной стрельбе.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 3. FORMATS & REAL COURSES FROM FUNPAY -->
-  <section class="section section-alt" id="formats">
+  <!-- 02. FORMATS & PRICES ("GOLDEN MIDDLE" — ARCHITECTURAL 2x2 GRID, ZERO SLOP) -->
+  <section class="chapter chapter-alt" id="formats">
     <div class="container">
-      <div class="section-head">
-        <span class="section-kicker">ФОРМАТЫ И КУРСЫ</span>
-        <h2>Выбирай формат под свою задачу</h2>
-        <p>Можно взять один точечный урок, разбор демки или пройти полную систему по картам и базе.</p>
+      <div class="chapter-head split-head">
+        <div>
+          <p class="eyebrow"><span>02</span> Форматы и цены</p>
+          <h2 class="display">Выбери тренировку</h2>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-filter="all">Основные форматы</button>
+          <button class="tab-btn" data-filter="base">База (4 урока)</button>
+          <button class="tab-btn" data-filter="maps">Карты (7 × 4 урока)</button>
+        </div>
       </div>
 
-      <!-- Category Tabs -->
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-filter="all">Основные форматы</button>
-        <button class="tab-btn" data-filter="base">Базовые уроки (4)</button>
-        <button class="tab-btn" data-filter="maps">Курсы по картам (3 карты × 4 урока)</button>
-      </div>
-
-      <!-- Main 4 Formats -->
-      <div class="formats-grid" id="formatsMain">
-        <article class="format-card tier-blue">
-          <div class="format-top">
-            <span class="format-badge">VOD REVIEW</span>
-            <span class="format-price">400 ₽</span>
+      <!-- Main 2x2 Architectural Grid -->
+      <div class="arch-grid cols-2" id="formatsMain">
+        <article class="offer-cell">
+          <div class="offer-head">
+            <span class="offer-idx">01 / VOD REVIEW</span>
+            <strong class="offer-price">400 ₽</strong>
           </div>
           <h3>Разбор демо от капитана ESEA</h3>
-          <p class="format-desc">Подробный разбор твоей реальной катки: находим главные ошибки в позиционировании, движении, гранатах и решениях.</p>
-          <ul class="format-list">
-            <li>Список твоих «грязных привычек»</li>
-            <li>Конкретный план, что исправить в первую очередь</li>
+          <p class="offer-desc">Детальный разбор твоего реального матча в Discord: находим повторяющиеся ошибки в позиционировании, дуэлях и решениях.</p>
+          <ul class="clean-list">
+            <li>Разбор «грязных привычек» и потерь раундов</li>
+            <li>Приоритетный план фиксов на ближайшие катки</li>
             <li>Ответы на все вопросы по ходу демки</li>
           </ul>
-          <div class="format-meta"><span>~90 мин</span><span>Discord</span></div>
-          <button class="btn btn-outline btn-full select-course-btn" data-course="Разбор демо (VOD Review) — 400 ₽">Записаться на разбор</button>
+          <div class="offer-foot">
+            <span class="mono-meta">~90 мин • Discord</span>
+            <button class="btn btn-outline select-course-btn" data-course="Разбор демо (VOD Review) — 400 ₽">Выбрать <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></button>
+          </div>
         </article>
 
-        <article class="format-card tier-orange featured">
-          <div class="featured-ribbon">ХИТ ДЛЯ СТАРТА</div>
-          <div class="format-top">
-            <span class="format-badge">БАЗА CS2</span>
-            <span class="format-price">от 350 ₽ <small>/ урок</small></span>
+        <article class="offer-cell offer-accent">
+          <div class="offer-head">
+            <span class="offer-idx">02 / БАЗА CS2 • ДО 3000 ELO</span>
+            <strong class="offer-price">400 ₽ <small>/ урок</small></strong>
           </div>
-          <h3>4 базовых урока (до 2300–3000 ELO)</h3>
-          <p class="format-desc">Фундамент, на котором держится стабильный рост рейтинга. Можно брать по одному уроку или весь блок целиком.</p>
-          <ul class="format-list">
-            <li>Движение и базовый аим — <strong>350 ₽</strong></li>
-            <li>Коммуникация в игре — <strong>400 ₽</strong></li>
-            <li>Экономика и структура раунда — <strong>400 ₽</strong></li>
+          <h3>4 фундаментальных урока</h3>
+          <p class="offer-desc">Система, на которой держится стабильный рост рейтинга. Можно брать по одному точечному уроку или пройти весь блок.</p>
+          <ul class="clean-list">
+            <li>Движение и базовый аим — <strong>400 ₽</strong></li>
+            <li>Коммуникация / Экономика и раунд — <strong>400 ₽</strong></li>
             <li>Пленты, выходы и ретейки — <strong>400 ₽</strong></li>
           </ul>
-          <div class="format-meta"><span>~90 мин / урок</span><span>Сервер + теория</span></div>
-          <button class="btn btn-primary btn-full select-course-btn" data-course="Базовый урок (выберу тему) — 350–400 ₽">Выбрать базовый урок</button>
+          <div class="offer-foot">
+            <span class="mono-meta">~90 мин • Сервер + теория</span>
+            <button class="btn btn-primary select-course-btn" data-course="Базовый урок (выберу тему) — 400 ₽">Выбрать урок <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></button>
+          </div>
         </article>
 
-        <article class="format-card tier-purple">
-          <div class="format-top">
-            <span class="format-badge">КАРТЫ</span>
-            <span class="format-price">400 ₽ <small>/ урок</small></span>
+        <article class="offer-cell">
+          <div class="offer-head">
+            <span class="offer-idx">03 / КАРТЫ • 4 УРОКА НА КАРТУ</span>
+            <strong class="offer-price">400 ₽ <small>/ урок</small></strong>
           </div>
-          <h3>Обучение по картам (4 урока на карту)</h3>
-          <p class="format-desc">Полный разбор карты от капитана: <strong>Anubis</strong>, <strong>Inferno</strong>, <strong>Ancient</strong> (и скоро Mirage).</p>
-          <ul class="format-list">
-            <li>Урок 1 — Зоны и дефолты</li>
-            <li>Урок 2 — Доигрыши и базовые реакции</li>
-            <li>Урок 3 — Постпленты и ретейки</li>
-            <li>Урок 4 — Все action-сцены</li>
+          <h3>Полный разбор карты</h3>
+          <p class="offer-desc">Доступны <strong>Anubis</strong>, <strong>Inferno</strong>, <strong>Ancient</strong>, <strong>Dust2</strong>, <strong>Mirage</strong>, <strong>Cache</strong> и <strong>Nuke</strong>. Разбираем игру за обе стороны по 4 последовательным урокам.</p>
+          <ul class="clean-list">
+            <li>Урок 1–2: зоны, дефолты, доигрыши и реакции</li>
+            <li>Урок 3: постпленты и грамотные ретейки</li>
+            <li>Урок 4: все ключевые action-сцены карты</li>
           </ul>
-          <div class="format-meta"><span>~90 мин / урок</span><span>Индивидуально</span></div>
-          <button class="btn btn-outline btn-full select-course-btn" data-course="Обучение по карте (Anubis / Inferno / Ancient) — 400 ₽">Выбрать карту и урок</button>
+          <div class="offer-foot">
+            <span class="mono-meta">~90 мин • Индивидуально</span>
+            <button class="btn btn-outline select-course-btn" data-course="Обучение по карте — 400 ₽/урок">Выбрать карту <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></button>
+          </div>
         </article>
 
-        <article class="format-card tier-teal">
-          <div class="format-top">
-            <span class="format-badge">КОМАНДА / СТАК</span>
-            <span class="format-price">По запросу</span>
+        <article class="offer-cell">
+          <div class="offer-head">
+            <span class="offer-idx">04 / КОМАНДА ИЛИ СТАК</span>
+            <strong class="offer-price">По запросу</strong>
           </div>
-          <h3>Тренировка для команды (5 чел.)</h3>
-          <p class="format-desc">Ставим структуру вашему стаку: дефолты, роли, коллы, синхронные сплиты, реакции и командную коммуникацию.</p>
-          <ul class="format-list">
-            <li>Лекция + разбор на тактической доске</li>
-            <li>Отработка раундов на сервере</li>
-            <li>Разбор командных ошибок на демке</li>
+          <h3>Тренировка для состава (до 5 чел.)</h3>
+          <p class="offer-desc">Ставим структуру вашей пятёрке: дефолты, роли (кор/люркер/ротация), коллы, синхронные сплиты и разбор командной демки.</p>
+          <ul class="clean-list">
+            <li>Лекция и разбор на тактической доске</li>
+            <li>Отработка раундов и реакций на сервере</li>
+            <li>Постановка командной коммуникации</li>
           </ul>
-          <div class="format-meta"><span>~90 мин</span><span>Стак до 5 чел.</span></div>
-          <button class="btn btn-outline btn-full select-course-btn" data-course="Командная тренировка / лекция (5 чел.)">Записать команду</button>
-        </article>
-      </div>
-
-      <!-- Detailed Base Courses (hidden until tab clicked) -->
-      <div class="catalog-grid hidden" id="formatsBase">
-        <article class="mini-course">
-          <span class="mini-tag">ДО 2300 ELO</span>
-          <h4>База: Движение и базовый аим</h4>
-          <p>Контр-стрейфы, геометрия углов, 5 видов отпиков, позиции в ожидании и чистка грязных привычек.</p>
-          <div class="mini-foot">
-            <strong>350 ₽</strong>
-            <button class="btn btn-primary btn-sm select-course-btn" data-course="База: Движение и базовый аим — 350 ₽">Записаться</button>
-          </div>
-        </article>
-        <article class="mini-course">
-          <span class="mini-tag">ДО 2300 ELO</span>
-          <h4>База: Коммуникация</h4>
-          <p>Как давать чистую инфу, играть «боевым звеном», колить без воды и забирать +5–6 раундов за карту.</p>
-          <div class="mini-foot">
-            <strong>400 ₽</strong>
-            <button class="btn btn-primary btn-sm select-course-btn" data-course="База: Коммуникация — 400 ₽">Записаться</button>
-          </div>
-        </article>
-        <article class="mini-course">
-          <span class="mini-tag">ДО 8 LVL</span>
-          <h4>База: Экономика и структура раунда</h4>
-          <p>Когда форсить, когда сейвить, как ломать экономику соперника и выстраивать план на раунд.</p>
-          <div class="mini-foot">
-            <strong>400 ₽</strong>
-            <button class="btn btn-primary btn-sm select-course-btn" data-course="База: Экономика и структура раунда — 400 ₽">Записаться</button>
-          </div>
-        </article>
-        <article class="mini-course">
-          <span class="mini-tag">ДО 3000 ELO</span>
-          <h4>База: Пленты, выходы и ретейки</h4>
-          <p>Ключевые и дополнительные зоны плентов, кроссфайры, игра до контакта и грамотные ретейки толпой.</p>
-          <div class="mini-foot">
-            <strong>400 ₽</strong>
-            <button class="btn btn-primary btn-sm select-course-btn" data-course="База: Пленты, выходы и ретейки — 400 ₽">Записаться</button>
+          <div class="offer-foot">
+            <span class="mono-meta">~90 мин • Стак до 5 чел.</span>
+            <button class="btn btn-outline select-course-btn" data-course="Командная тренировка / лекция (5 чел.)">Записать стак <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></button>
           </div>
         </article>
       </div>
 
-      <!-- Detailed Map Courses (hidden until tab clicked) -->
-      <div class="catalog-grid maps-3col hidden" id="formatsMaps">
-        <article class="mini-course">
-          <span class="mini-tag">4 УРОКА × 400 ₽</span>
-          <h4>Anubis</h4>
-          <ol class="lesson-list">
-            <li>Урок 1 — Зоны и дефолты</li>
-            <li>Урок 2 — Доигрыши и базовые реакции</li>
-            <li>Урок 3 — Постпленты и ретейки</li>
-            <li>Урок 4 — Все action-сцены</li>
-          </ol>
-          <div class="mini-foot">
-            <strong>400 ₽ / урок</strong>
-            <button class="btn btn-primary btn-sm select-course-btn" data-course="Обучение по карте Anubis — 400 ₽/урок">Записаться</button>
+      <!-- Detailed Base Courses -->
+      <div class="arch-grid cols-2 hidden" id="formatsBase">
+        <article class="offer-cell">
+          <div class="offer-head"><span class="offer-idx">ДО 2300 ELO</span><strong class="offer-price">400 ₽</strong></div>
+          <h3>База: Движение и базовый аим</h3>
+          <p class="offer-desc">Контр-стрейфы, геометрия углов, 5 видов отпиков, позиции в ожидании и чистка 16 грязных привычек.</p>
+          <div class="offer-foot">
+            <span class="mono-meta">~90 мин</span>
+            <button class="btn btn-primary select-course-btn" data-course="База: Движение и базовый аим — 400 ₽">Записаться <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></button>
           </div>
         </article>
-        <article class="mini-course">
-          <span class="mini-tag">4 УРОКА × 400 ₽</span>
-          <h4>Inferno</h4>
-          <ol class="lesson-list">
-            <li>Урок 1 — Зоны и дефолты</li>
-            <li>Урок 2 — Доигрыши после дефолтов</li>
-            <li>Урок 3 — Постпленты и ретейки</li>
-            <li>Урок 4 — Все action-сцены</li>
-          </ol>
-          <div class="mini-foot">
-            <strong>400 ₽ / урок</strong>
-            <button class="btn btn-primary btn-sm select-course-btn" data-course="Обучение по карте Inferno — 400 ₽/урок">Записаться</button>
+        <article class="offer-cell">
+          <div class="offer-head"><span class="offer-idx">ДО 2300 ELO</span><strong class="offer-price">400 ₽</strong></div>
+          <h3>База: Коммуникация</h3>
+          <p class="offer-desc">Как давать чистую инфу, играть «боевым звеном», колить без воды и забирать +5–6 раундов за карту.</p>
+          <div class="offer-foot">
+            <span class="mono-meta">~90 мин</span>
+            <button class="btn btn-primary select-course-btn" data-course="База: Коммуникация — 400 ₽">Записаться <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></button>
           </div>
         </article>
-        <article class="mini-course">
-          <span class="mini-tag">4 УРОКА × 400 ₽</span>
-          <h4>Ancient</h4>
-          <ol class="lesson-list">
-            <li>Урок 1 — Зоны и дефолты</li>
-            <li>Урок 2 — Доигрыши и базовые реакции</li>
-            <li>Урок 3 — Постпленты и ретейки</li>
-            <li>Урок 4 — Все action-сцены</li>
+        <article class="offer-cell">
+          <div class="offer-head"><span class="offer-idx">ДО 8 LVL</span><strong class="offer-price">400 ₽</strong></div>
+          <h3>База: Экономика и структура раунда</h3>
+          <p class="offer-desc">Паттерны закупов MR12, 5 этапов раунда, 5v4 vs 4v5, риск vs вероятность победы и роль AWP.</p>
+          <div class="offer-foot">
+            <span class="mono-meta">~90 мин</span>
+            <button class="btn btn-primary select-course-btn" data-course="База: Экономика и структура раунда — 400 ₽">Записаться <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></button>
+          </div>
+        </article>
+        <article class="offer-cell">
+          <div class="offer-head"><span class="offer-idx">ДО 3000 ELO</span><strong class="offer-price">400 ₽</strong></div>
+          <h3>База: Пленты, выходы и ретейки</h3>
+          <p class="offer-desc">Ключевые и дополнительные зоны плентов, кроссфайры, игра до контакта и грамотные ретейки толпой.</p>
+          <div class="offer-foot">
+            <span class="mono-meta">~90 мин</span>
+            <button class="btn btn-primary select-course-btn" data-course="База: Пленты, выходы и ретейки — 400 ₽">Записаться <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Detailed Map Courses -->
+      <div class="arch-grid cols-3 hidden" id="formatsMaps">
+        <article class="offer-cell">
+          <div class="offer-head"><span class="offer-idx">4 УРОКА</span><strong class="offer-price">400 ₽</strong></div>
+          <h3>Anubis</h3>
+          <ol class="lesson-ol">
+            <li>Зоны и дефолты</li>
+            <li>Доигрыши и базовые реакции</li>
+            <li>Постпленты и ретейки</li>
+            <li>Все action-сцены</li>
           </ol>
-          <div class="mini-foot">
-            <strong>400 ₽ / урок</strong>
-            <button class="btn btn-primary btn-sm select-course-btn" data-course="Обучение по карте Ancient — 400 ₽/урок">Записаться</button>
+          <div class="offer-foot">
+            <span class="mono-meta">за 1 урок</span>
+            <button class="btn btn-primary select-course-btn" data-course="Обучение по карте Anubis — 400 ₽/урок">Записаться <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></button>
+          </div>
+        </article>
+        <article class="offer-cell">
+          <div class="offer-head"><span class="offer-idx">4 УРОКА</span><strong class="offer-price">400 ₽</strong></div>
+          <h3>Inferno</h3>
+          <ol class="lesson-ol">
+            <li>Зоны и дефолты</li>
+            <li>Доигрыши после дефолтов</li>
+            <li>Постпленты и ретейки</li>
+            <li>Все action-сцены</li>
+          </ol>
+          <div class="offer-foot">
+            <span class="mono-meta">за 1 урок</span>
+            <button class="btn btn-primary select-course-btn" data-course="Обучение по карте Inferno — 400 ₽/урок">Записаться <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></button>
+          </div>
+        </article>
+        <article class="offer-cell">
+          <div class="offer-head"><span class="offer-idx">4 УРОКА</span><strong class="offer-price">400 ₽</strong></div>
+          <h3>Ancient</h3>
+          <ol class="lesson-ol">
+            <li>Зоны и дефолты</li>
+            <li>Доигрыши и базовые реакции</li>
+            <li>Постпленты и ретейки</li>
+            <li>Все action-сцены</li>
+          </ol>
+          <div class="offer-foot">
+            <span class="mono-meta">за 1 урок</span>
+            <button class="btn btn-primary select-course-btn" data-course="Обучение по карте Ancient — 400 ₽/урок">Записаться <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></button>
+          </div>
+        </article>
+        <article class="offer-cell">
+          <div class="offer-head"><span class="offer-idx">4 УРОКА</span><strong class="offer-price">400 ₽</strong></div>
+          <h3>Dust2</h3>
+          <ol class="lesson-ol">
+            <li>Зоны и дефолты</li>
+            <li>Доигрыши и базовые реакции</li>
+            <li>Постпленты и ретейки</li>
+            <li>Все action-сцены</li>
+          </ol>
+          <div class="offer-foot">
+            <span class="mono-meta">за 1 урок</span>
+            <button class="btn btn-primary select-course-btn" data-course="Обучение по карте Dust2 — 400 ₽/урок">Записаться <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></button>
+          </div>
+        </article>
+        <article class="offer-cell">
+          <div class="offer-head"><span class="offer-idx">4 УРОКА</span><strong class="offer-price">400 ₽</strong></div>
+          <h3>Mirage</h3>
+          <ol class="lesson-ol">
+            <li>Зоны и дефолты</li>
+            <li>Доигрыши и базовые реакции</li>
+            <li>Постпленты и ретейки</li>
+            <li>Все action-сцены</li>
+          </ol>
+          <div class="offer-foot">
+            <span class="mono-meta">за 1 урок</span>
+            <button class="btn btn-primary select-course-btn" data-course="Обучение по карте Mirage — 400 ₽/урок">Записаться <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></button>
+          </div>
+        </article>
+        <article class="offer-cell">
+          <div class="offer-head"><span class="offer-idx">4 УРОКА</span><strong class="offer-price">400 ₽</strong></div>
+          <h3>Cache</h3>
+          <ol class="lesson-ol">
+            <li>Зоны и дефолты</li>
+            <li>Доигрыши и базовые реакции</li>
+            <li>Постпленты и ретейки</li>
+            <li>Все action-сцены</li>
+          </ol>
+          <div class="offer-foot">
+            <span class="mono-meta">за 1 урок</span>
+            <button class="btn btn-primary select-course-btn" data-course="Обучение по карте Cache — 400 ₽/урок">Записаться <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></button>
+          </div>
+        </article>
+        <article class="offer-cell">
+          <div class="offer-head"><span class="offer-idx">4 УРОКА</span><strong class="offer-price">400 ₽</strong></div>
+          <h3>Nuke</h3>
+          <ol class="lesson-ol">
+            <li>Зоны и дефолты</li>
+            <li>Доигрыши, базовые реакции, ротации</li>
+            <li>Постпленты и ретейки</li>
+            <li>Все action-сцены</li>
+          </ol>
+          <div class="offer-foot">
+            <span class="mono-meta">за 1 урок</span>
+            <button class="btn btn-primary select-course-btn" data-course="Обучение по карте Nuke — 400 ₽/урок">Записаться <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></button>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 4. PHILOSOPHY 30 / 30 / 40 + PROGRAM -->
-  <section class="section" id="program">
+  <!-- 03. PHILOSOPHY 30 / 30 / 40 + PROGRAM -->
+  <section class="chapter" id="program">
     <div class="container">
-      <div class="section-head">
-        <span class="section-kicker">ФИЛОСОФИЯ И ПРОГРАММА</span>
-        <h2>Стрельба — это не самое важное в CS2</h2>
-        <p>Победы складываются из трёх равновесных столпов — и главный из них чаще всего игнорируют.</p>
-      </div>
-
-      <!-- 30 / 30 / 40 Visual Formula -->
-      <div class="formula-box">
-        <div class="formula-bar">
-          <div class="f-seg f-macro" style="width: 30%;">
-            <span>30%</span>
-            <small>Макро-понимание</small>
-          </div>
-          <div class="f-seg f-micro" style="width: 30%;">
-            <span>30%</span>
-            <small>Микра и стрельба</small>
-          </div>
-          <div class="f-seg f-comms" style="width: 40%;">
-            <span>40%</span>
-            <small>Коммуникация</small>
-          </div>
+      <div class="chapter-head split-head">
+        <div>
+          <p class="eyebrow"><span>03</span> Методика</p>
+          <h2 class="display">Стрельба — не<br>главное в CS2</h2>
         </div>
-        <p class="formula-note">
-          <strong>Почему коммуникация — целых 40%?</strong> Даже если ты играешь в соло на FACEIT, правильная инфа, тайминги и короткие коллы приносят <strong>+5–6 раундов за карту</strong> — тиммейты начинают играть с тобой, а не против тебя.
-        </p>
+        <p class="head-sub">Даже в соло на FACEIT правильная инфа, тайминги и короткие коллы приносят <strong>+5–6 раундов за карту</strong> — тиммейты начинают играть с тобой, а не против тебя.</p>
       </div>
 
-      <!-- 4 Combined Program Modules (Accordion) -->
-      <div class="accordion">
+      <div class="formula-strip">
+        <div class="f-seg f-macro" style="width:30%">
+          <div class="f-copy">
+            <strong>30%</strong>
+            <span>Макро-понимание</span>
+          </div>
+          <svg class="f-ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="32" height="32" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+            <line x1="20" y1="4" x2="20" y2="36" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+            <line x1="4" y1="20" x2="36" y2="20" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+            <path d="M11 28 L19 19 L29 12" stroke="#ff560e" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <circle cx="11" cy="28" r="2.5" fill="currentColor"/>
+            <circle cx="29" cy="12" r="3" stroke="#ff560e" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div class="f-seg f-micro" style="width:30%">
+          <div class="f-copy">
+            <strong>30%</strong>
+            <span>Микра и стрельба</span>
+          </div>
+          <svg class="f-ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="13" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+            <circle cx="20" cy="20" r="5" stroke="#ff560e" stroke-width="1.4"/>
+            <line x1="20" y1="3" x2="20" y2="11" stroke="currentColor" stroke-width="1.4"/>
+            <line x1="20" y1="29" x2="20" y2="37" stroke="currentColor" stroke-width="1.4"/>
+            <line x1="3" y1="20" x2="11" y2="20" stroke="currentColor" stroke-width="1.4"/>
+            <line x1="29" y1="20" x2="37" y2="20" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="20" cy="20" r="1.5" fill="#ff560e"/>
+          </svg>
+        </div>
+        <div class="f-seg f-comms" style="width:40%">
+          <div class="f-copy">
+            <strong>40%</strong>
+            <span>Коммуникация</span>
+          </div>
+          <svg class="f-ico" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="12" cy="20" r="3" fill="currentColor"/>
+            <path d="M19 14 C22.5 17.3 22.5 22.7 19 26" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M24 10 C29.5 15.5 29.5 24.5 24 30" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.72"/>
+            <path d="M29 6.5 C36.5 14 36.5 26 29 33.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.4"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="line-accordion">
         <div class="acc-item open">
           <button class="acc-trigger">
-            <span><strong>01.</strong> Индивидуальная механика: аим, движение и геометрия</span>
+            <span><em>01</em> Индивидуальная механика: аим, движение и геометрия</span>
             <span class="acc-icon">+</span>
           </button>
           <div class="acc-body">
             <p>Пассивный аим и уровень головы, физика скорости и преимущество пикающего, контр-стрейфы, 5 видов отпиков (короткий, широкий, плечо, распик Ропса, ёлочка), позиции в ожидании, микрокоррекции, стрейф-аим и чистка 16 грязных привычек.</p>
           </div>
         </div>
-
         <div class="acc-item">
           <button class="acc-trigger">
-            <span><strong>02.</strong> Командная коммуникация и коллы</span>
+            <span><em>02</em> Командная коммуникация и коллы</span>
             <span class="acc-icon">+</span>
           </button>
           <div class="acc-body">
             <p>Как давать короткую и полезную инфу без мусора в войсе, принцип «боевого звена» (я с тобой / я не с тобой), игра до контакта, тайминги коллов на раунд и мид-раунд решения капитана.</p>
           </div>
         </div>
-
         <div class="acc-item">
           <button class="acc-trigger">
-            <span><strong>03.</strong> Макро по картам: зоны, плацдармы, дефолты и реакции</span>
+            <span><em>03</em> Макро по картам: зоны, плацдармы, дефолты и реакции</span>
             <span class="acc-icon">+</span>
           </button>
           <div class="acc-body">
-            <p>Основные и дополнительные зоны карты, создание плацдармов и рабочие фейки, стандартные дефолты за Т и КТ, роли (кор, люркер, ротатор, опорник), реакции на потерю ключевых зон и экономика раундов.</p>
+            <p>Основные и дополнительные зоны карты, создание плацдармов и рабочие фейки, стандартные дефолты за Т и КТ, роли (кор, люркер, ротатор, опорник), реакции на потерю ключевых зон и экономика MR12.</p>
           </div>
         </div>
-
         <div class="acc-item">
           <button class="acc-trigger">
-            <span><strong>04.</strong> Постпленты, ретейки и action-сцены</span>
+            <span><em>04</em> Постпленты, ретейки и action-сцены</span>
             <span class="acc-icon">+</span>
           </button>
           <div class="acc-body">
@@ -473,142 +558,140 @@
     </div>
   </section>
 
-  <!-- 5. PROCESS TIMELINE -->
-  <section class="section section-alt" id="process">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-kicker">ПРОЦЕСС</span>
-        <h2>Как проходит занятие</h2>
-        <p>Никакой неловкости и «сухой теории ради теории» — всё понятно с первого шага.</p>
+  <!-- 04. PROCESS (EDITORIAL SPLIT LAYOUT) -->
+  <section class="chapter chapter-alt" id="process">
+    <div class="container split-section">
+      <div>
+        <p class="eyebrow"><span>04</span> Процесс</p>
+        <h2 class="display">Как проходит<br>занятие</h2>
       </div>
-
-      <div class="timeline">
-        <div class="step-card">
-          <div class="step-num">01</div>
-          <h3>Выбор слота</h3>
-          <p>Выбираешь удобное свободное время в окне ниже и оставляешь короткую заявку.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">02</div>
-          <h3>Подготовка</h3>
-          <p>Списываемся в Telegram/Discord, скидываешь ссылку на FACEIT (или демку) и свою цель.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">03</div>
-          <h3>Тренировка</h3>
-          <p>~90 минут в Discord + практика прямо на сервере и/или тактической доске. Разбираем всё до понимания.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">04</div>
-          <h3>План и рутина</h3>
-          <p>Уходишь с чётким списком ошибок, персональной рутиной и понятным домашним заданием.</p>
-        </div>
-      </div>
+      <ol class="editorial-steps">
+        <li>
+          <span class="es-num">01</span>
+          <div>
+            <h3>Выбираешь свободный слот</h3>
+            <p>Кликаешь на удобное время в календаре ниже и оставляешь короткую заявку. Слот сразу бронируется за тобой.</p>
+          </div>
+        </li>
+        <li>
+          <span class="es-num">02</span>
+          <div>
+            <h3>Подготовка без лишней суеты</h3>
+            <p>Списываемся в Telegram, скидываешь ссылку на FACEIT (или демку для разбора) и свою главную цель.</p>
+          </div>
+        </li>
+        <li>
+          <span class="es-num">03</span>
+          <div>
+            <h3>~90 минут практики в Discord</h3>
+            <p>Разбираем всё на сервере, демке или тактической доске — спокойно, по делу, без давления и «сухой теории».</p>
+          </div>
+        </li>
+        <li>
+          <span class="es-num">04</span>
+          <div>
+            <h3>Конспект и рутина</h3>
+            <p>Уходишь с чётким списком ошибок, персональной рутиной тренировок и понятным домашним заданием.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- 6. ABOUT COACH + 2-MIN PROMO VIDEO -->
-  <section class="section" id="coach">
+  <!-- 05. ABOUT COACH + 2-MIN PROMO VIDEO -->
+  <section class="chapter" id="coach">
     <div class="container coach-grid">
       <div class="coach-info">
-        <span class="section-kicker">О ТРЕНЕРЕ</span>
-        <h2>Александр «str1V1ng»</h2>
-        <p>
-          Объясняю сложные командные и механические вещи простым языком — ровно под твой текущий уровень. Не гружу тир-1 скриптами тех, кому сейчас нужно починить базу, и не трачу время на воду.
+        <p class="eyebrow"><span>05</span> О тренере</p>
+        <h2 class="display">Александр<br><span class="accent">str1V1ng</span></h2>
+        <p class="coach-text">
+          Пять сезонов я был капитаном команды на ESEA. Объясняю сложные командные и механические вещи простым языком — ровно под твой текущий уровень. Не гружу тир-1 скриптами тех, кому сейчас нужно починить базу.
         </p>
-        <ul class="coach-bullets">
+        <ul class="clean-list">
           <li><strong>2800 ELO FACEIT</strong> — подтверждённый высокий индивидуальный уровень.</li>
-          <li><strong>5 сезонов капитаном на ESEA</strong> — реальный опыт управления командой, дефолтов и коллов.</li>
-          <li><strong>7 курсов с тренерами Insilio School</strong> — системная тренерская база и методология.</li>
-          <li><strong>Победитель Киберлиги (6 сезон, 2026)</strong> — актуальный соревновательный опыт.</li>
+          <li><strong>5 сезонов капитаном на ESEA</strong> — опыт управления командой и коллов.</li>
+          <li><strong>7 курсов с тренерами Insilio School</strong> — системная тренерская методология.</li>
+          <li><strong>Победитель Киберлиги (6 сезон, 2026)</strong> — актуальный турнирный опыт.</li>
         </ul>
       </div>
 
       <div class="video-block">
         <div class="video-wrapper" id="promoVideoBox">
-          <!-- JS автоматически подставит YouTube iframe, когда укажешь promoYoutubeId в config.js -->
           <div class="video-placeholder">
-            <div class="play-circle">▶</div>
+            <span class="play-circle"><svg class="ico" aria-hidden="true"><use href="#ico-play"/></svg></span>
             <strong>Послушать подачу тренера (2 мин)</strong>
             <span>Нарезка реальных лекций, разборов демок и практики на сервере</span>
-            <small class="video-hint">Скоро здесь появится готовое промо-видео</small>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. REVIEWS (REAL SCREENSHOTS + FUNPAY) -->
-  <section class="section section-alt" id="reviews">
+  <!-- 06. REAL REVIEWS (MASONRY + LIGHTBOX) -->
+  <section class="chapter chapter-alt" id="reviews">
     <div class="container">
-      <div class="reviews-head-row">
-        <div class="section-head" style="margin-bottom: 0;">
-          <span class="section-kicker">ОТЗЫВЫ УЧЕНИКОВ</span>
-          <h2>Реальные отзывы из Telegram и FunPay</h2>
-          <p>Кликни на любой скриншот, чтобы открыть крупно. Все отзывы настоящие — часть можно проверить прямо в профиле FunPay.</p>
+      <div class="chapter-head split-head">
+        <div>
+          <p class="eyebrow"><span>06</span> Отзывы</p>
+          <h2 class="display">Реальные отзывы</h2>
         </div>
-        <a href="https://funpay.com/users/21915006/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Профиль на FunPay ↗</a>
+        <a href="https://funpay.com/users/21915006/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Профиль на FunPay <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></a>
       </div>
 
       <div class="reviews-masonry">
         <figure class="review-shot" data-lightbox="reviews/review-4.jpg">
-          <figcaption class="shot-meta"><span class="shot-src fp">FUNPAY ★ 5.0</span><span>Кликни для увеличения</span></figcaption>
+          <figcaption class="shot-meta"><span class="shot-src fp">FUNPAY • 5.0</span><span>Увеличить</span></figcaption>
           <img src="reviews/review-4.jpg" alt="Отзыв ученика на FunPay" loading="lazy">
         </figure>
         <figure class="review-shot" data-lightbox="reviews/review-2.jpg">
-          <figcaption class="shot-meta"><span class="shot-src tg">TELEGRAM</span><span>Кликни для увеличения</span></figcaption>
+          <figcaption class="shot-meta"><span class="shot-src tg">TELEGRAM</span><span>Увеличить</span></figcaption>
           <img src="reviews/review-2.jpg" alt="Отзыв ученика в Telegram" loading="lazy">
         </figure>
         <figure class="review-shot" data-lightbox="reviews/review-6.jpg">
-          <figcaption class="shot-meta"><span class="shot-src fp">FUNPAY ★ 5.0</span><span>Кликни для увеличения</span></figcaption>
+          <figcaption class="shot-meta"><span class="shot-src fp">FUNPAY • 5.0</span><span>Увеличить</span></figcaption>
           <img src="reviews/review-6.jpg" alt="Отзыв ученика на FunPay" loading="lazy">
         </figure>
         <figure class="review-shot" data-lightbox="reviews/review-1.jpg">
-          <figcaption class="shot-meta"><span class="shot-src tg">TELEGRAM</span><span>Кликни для увеличения</span></figcaption>
+          <figcaption class="shot-meta"><span class="shot-src tg">TELEGRAM</span><span>Увеличить</span></figcaption>
           <img src="reviews/review-1.jpg" alt="Отзыв ученика в Telegram" loading="lazy">
         </figure>
         <figure class="review-shot" data-lightbox="reviews/review-5.jpg">
-          <figcaption class="shot-meta"><span class="shot-src fp">FUNPAY ★ 5.0</span><span>Кликни для увеличения</span></figcaption>
+          <figcaption class="shot-meta"><span class="shot-src fp">FUNPAY • 5.0</span><span>Увеличить</span></figcaption>
           <img src="reviews/review-5.jpg" alt="Отзыв ученика на FunPay" loading="lazy">
         </figure>
         <figure class="review-shot" data-lightbox="reviews/review-3.jpg">
-          <figcaption class="shot-meta"><span class="shot-src fp">FUNPAY ★ 5.0</span><span>Кликни для увеличения</span></figcaption>
+          <figcaption class="shot-meta"><span class="shot-src fp">FUNPAY • 5.0</span><span>Увеличить</span></figcaption>
           <img src="reviews/review-3.jpg" alt="Отзыв ученика на FunPay" loading="lazy">
         </figure>
         <figure class="review-shot" data-lightbox="reviews/review-7.jpg">
-          <figcaption class="shot-meta"><span class="shot-src fp">FUNPAY ★ 5.0</span><span>Кликни для увеличения</span></figcaption>
+          <figcaption class="shot-meta"><span class="shot-src fp">FUNPAY • 5.0</span><span>Увеличить</span></figcaption>
           <img src="reviews/review-7.jpg" alt="Отзыв ученика на FunPay" loading="lazy">
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- LIGHTBOX MODAL FOR REVIEWS -->
-  <div class="lightbox hidden" id="reviewLightbox" role="dialog" aria-modal="true">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">✕</button>
-    <img src="" alt="Отзыв крупно" id="lightboxImg">
-  </div>
-
-  <!-- 8. AVAILABLE SLOTS + BOOKING FORM -->
-  <section class="section" id="booking">
+  <!-- 07. BOOKING & AVAILABLE SLOTS -->
+  <section class="chapter" id="booking">
     <div class="container">
-      <div class="section-head">
-        <span class="section-kicker">ЗАПИСЬ НА ТРЕНИРОВКУ</span>
-        <h2>Свободные слоты и заявка</h2>
-        <p>Выбери удобное свободное окно (время указано по <strong>МСК</strong>, средняя длительность урока — <strong>~90 мин</strong>, последний старт в 21:00) и отправь заявку.</p>
+      <div class="chapter-head split-head">
+        <div>
+          <p class="eyebrow"><span>07</span> Запись</p>
+          <h2 class="display">Свободные слоты</h2>
+        </div>
+        <p class="head-sub">Время указано строго по <strong>МСК (UTC+3)</strong>. Средняя длительность урока — <strong>~90 мин</strong> (бронируются 2 соседних слота, последний старт в 21:00).</p>
       </div>
 
       <div class="booking-grid">
-        <!-- Left: Available Slots Window -->
         <div class="slots-panel">
           <div class="slots-header">
             <div>
-              <h3>Окно свободных слотов</h3>
+              <h3>Выбери день и время</h3>
               <span class="slots-tz" id="slotsTz">Часовой пояс: МСК (UTC+3) • Старт 12:00–21:00</span>
             </div>
             <div class="slots-legend">
               <span><i class="dot-free"></i>Свободно</span>
-              <span><i class="dot-busy"></i>Недоступно</span>
+              <span><i class="dot-busy"></i>Занято</span>
             </div>
           </div>
 
@@ -616,13 +699,12 @@
           <div class="hours-grid" id="hoursGrid"></div>
 
           <p class="slots-footnote">
-            * Средняя продолжительность занятия — ~90 мин (бронируются 2 соседних слота с запасом). Последний старт — 21:00 (до 23:00 МСК).
+            * При выборе слота автоматически резервируются 2 часа с запасом (для 21:00 — до 23:00 МСК).
           </p>
         </div>
 
-        <!-- Right: Booking Form -->
         <form class="booking-form" id="bookingForm">
-          <h3>Оставить заявку</h3>
+          <h3>Заявка на тренировку</h3>
 
           <div class="selected-slot-banner" id="selectedSlotBanner">
             Слот не выбран — кликни на свободное время слева
@@ -642,13 +724,11 @@
             <label for="fCourse">Формат / курс *</label>
             <select id="fCourse" name="course" required>
               <option value="Разбор демо (VOD Review) — 400 ₽">Разбор демо (VOD Review) — 400 ₽</option>
-              <option value="База: Движение и базовый аим — 350 ₽">База: Движение и базовый аим — 350 ₽</option>
+              <option value="База: Движение и базовый аим — 400 ₽">База: Движение и базовый аим — 400 ₽</option>
               <option value="База: Коммуникация — 400 ₽">База: Коммуникация — 400 ₽</option>
               <option value="База: Экономика и структура раунда — 400 ₽">База: Экономика и структура раунда — 400 ₽</option>
               <option value="База: Пленты, выходы и ретейки — 400 ₽">База: Пленты, выходы и ретейки — 400 ₽</option>
-              <option value="Обучение по карте Anubis — 400 ₽/урок">Обучение по карте Anubis — 400 ₽/урок</option>
-              <option value="Обучение по карте Inferno — 400 ₽/урок">Обучение по карте Inferno — 400 ₽/урок</option>
-              <option value="Обучение по карте Ancient — 400 ₽/урок">Обучение по карте Ancient — 400 ₽/урок</option>
+              <option value="Обучение по карте — 400 ₽/урок">Обучение по карте — 400 ₽/урок</option>
               <option value="Командная тренировка / лекция (5 чел.)">Командная тренировка / лекция (5 чел.)</option>
             </select>
           </div>
@@ -668,8 +748,8 @@
 
           <input type="hidden" id="fSlotValue" name="slot" value="">
 
-          <button type="submit" class="btn btn-primary btn-lg btn-full" id="submitBtn">Отправить заявку</button>
-          <p class="form-hint">Заявка сразу прилетит тренеру в Telegram. Оплата только после подтверждения слота.</p>
+          <button type="submit" class="btn btn-primary btn-lg btn-full" id="submitBtn">Отправить заявку <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></button>
+          <p class="form-hint">Оплата только после подтверждения времени и формата тренером.</p>
 
           <div class="form-status hidden" id="formStatus"></div>
         </form>
@@ -677,35 +757,33 @@
     </div>
   </section>
 
-  <!-- 9. FAQ -->
-  <section class="section section-alt" id="faq">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-kicker">ЧАСТЫЕ ВОПРОСЫ</span>
-        <h2>FAQ</h2>
+  <!-- 08. FAQ -->
+  <section class="chapter chapter-alt" id="faq">
+    <div class="container split-section">
+      <div>
+        <p class="eyebrow"><span>08</span> Вопросы</p>
+        <h2 class="display">FAQ</h2>
       </div>
 
-      <div class="accordion">
+      <div class="line-accordion">
         <div class="acc-item">
           <button class="acc-trigger">
             <span>С какого уровня можно приходить? Если я совсем новичок — подойдёт?</span>
             <span class="acc-icon">+</span>
           </button>
           <div class="acc-body">
-            <p>Да, абсолютно! У меня большой опыт обучения игроков с самого нуля (1–4 lvl FACEIT и новичков в Premier). Всё объясняю простым языком, без токсичности и без лишнего перегруза.</p>
+            <p>Да, абсолютно! У меня большой опыт обучения игроков с самого нуля (1–4 lvl FACEIT и новичков в Premier). Всё объясняю простым языком, без токсичности и перегруза.</p>
           </div>
         </div>
-
         <div class="acc-item">
           <button class="acc-trigger">
             <span>Нужно ли заранее готовить демку?</span>
             <span class="acc-icon">+</span>
           </button>
           <div class="acc-body">
-            <p>Только если ты записался на формат «Разбор демо (VOD Review)» — тогда просто скинешь ссылку на матч FACEIT или файл демки перед созвоном. Для базовых уроков и курсов по картам демка не нужна.</p>
+            <p>Только если ты записался на «Разбор демо (VOD Review)» — тогда просто скинешь ссылку на матч FACEIT или файл демки перед созвоном. Для базовых уроков и карт демка не нужна.</p>
           </div>
         </div>
-
         <div class="acc-item">
           <button class="acc-trigger">
             <span>Можно ли перенести или отменить занятие?</span>
@@ -715,7 +793,6 @@
             <p>Да, если планы поменялись — просто напиши заранее (желательно минимум за 3–4 часа до начала), и мы спокойно перенесём урок на другой свободный слот.</p>
           </div>
         </div>
-
         <div class="acc-item">
           <button class="acc-trigger">
             <span>Останется ли запись тренировки и конспект?</span>
@@ -725,14 +802,13 @@
             <p>После занятия ты получаешь структурированный конспект и план тренировок. Запись созвона также можно сделать по запросу, чтобы пересматривать ключевые моменты.</p>
           </div>
         </div>
-
         <div class="acc-item">
           <button class="acc-trigger">
             <span>Как проходит оплата?</span>
             <span class="acc-icon">+</span>
           </button>
           <div class="acc-body">
-            <p>Оплата происходит только после того, как мы подтвердили слот и формат в личке. Можно оплатить напрямую переводом либо через гарант площадки FunPay.</p>
+            <p>Оплата происходит только после того, как мы подтвердили слот и формат в личке. Можно оплатить напрямую по платёжной ссылке (с чеком) либо через гарант FunPay.</p>
           </div>
         </div>
       </div>
@@ -742,21 +818,62 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-inner">
-      <div>
-        <div class="brand">
-          <span class="brand-dot"></span>
-          <span class="brand-text">SyncRound <strong>Coaching</strong></span>
-        </div>
-        <p class="footer-sub">Тренер по CS2 — Александр «str1V1ng»</p>
-      </div>
+      <a href="#top" class="brand">
+        <img src="favicon.svg" alt="" width="24" height="24" class="brand-logo">
+        <span class="brand-text">SyncRound <strong>Coaching</strong></span>
+      </a>
       <div class="footer-links" id="footerLinks">
-        <a href="https://funpay.com/users/21915006/" target="_blank" rel="noopener noreferrer">FunPay</a>
+        <a href="https://funpay.com/users/21915006/" target="_blank" rel="noopener noreferrer">FunPay <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></a>
         <a href="#" data-link="telegram" class="link-soon">Telegram (скоро)</a>
         <a href="#" data-link="discord" class="link-soon">Discord (скоро)</a>
         <a href="#" data-link="youtube" class="link-soon">YouTube (скоро)</a>
       </div>
+      <a href="#top" class="to-top" aria-label="Наверх"><svg class="ico" aria-hidden="true"><use href="#ico-up"/></svg></a>
     </div>
   </footer>
+
+  <!-- LIGHTBOX MODAL FOR REVIEWS -->
+  <div class="lightbox hidden" id="reviewLightbox" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть">✕</button>
+    <img src="" alt="Отзыв крупно" id="lightboxImg">
+  </div>
+
+  <!-- INTERACTIVE DEMO MODAL ("ВЫХОД ПОД ДВА УГЛА") -->
+  <dialog class="demo-modal" id="demoModal" aria-labelledby="demoTitle">
+    <div class="demo-head">
+      <div>
+        <span class="teaser-kicker">ПРИМЕР РАЗБОРА • ГЕОМЕТРИЯ ВЫХОДА</span>
+        <h3 id="demoTitle">Выход под два угла</h3>
+      </div>
+      <button type="button" class="demo-close" id="closeDemoBtn" aria-label="Закрыть">✕</button>
+    </div>
+
+    <div class="demo-stage" id="demoStage" data-step="0">
+      <img src="demo-scene.jpg" alt="Inferno B — выход с банана под два угла" class="demo-bg-img" onerror="this.style.display='none'">
+      <svg class="demo-fallback-bg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="960" height="540" fill="#101010"/>
+      </svg>
+
+      <div class="demo-cover" id="demoCover"></div>
+      <span class="demo-target t1">01<small>Фонтан / Тёмная</small></span>
+      <span class="demo-target t2">02<small>Гробы</small></span>
+      <span class="demo-crosshair" id="demoCrosshair"></span>
+    </div>
+
+    <div class="demo-controls">
+      <div class="demo-steps-nav" id="demoStepsNav">
+        <button type="button" class="demo-step-btn active" data-step="0">01. Ошибка: два угла сразу</button>
+        <button type="button" class="demo-step-btn" data-step="1">02. Изолируем Фонтан / Тёмную</button>
+        <button type="button" class="demo-step-btn" data-step="2">03. Добираем Гробы</button>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="demoNextBtn">Дальше →</button>
+    </div>
+
+    <div class="demo-caption">
+      <strong id="demoStepTitle"></strong>
+      <p id="demoStepDesc"></p>
+    </div>
+  </dialog>
 
   <script src="config.js"></script>
   <script src="app.js"></script>
