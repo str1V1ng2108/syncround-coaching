@@ -309,13 +309,50 @@
   const submitBtn = document.getElementById("submitBtn");
 
   if (form) {
+    let lastSubmitTs = 0;
     form.addEventListener("submit", async e => {
       e.preventDefault();
+      statusBox.className = "form-status";
+
+      const contactVal = document.getElementById("fContact").value.trim();
+      const faceitVal = document.getElementById("fFaceit").value.trim();
+
+      // 1. Обязательный выбор слота
+      if (!selectedSlotDate || !selectedSlotTime) {
+        slotBanner.classList.add("slot-error");
+        statusBox.classList.add("warn");
+        statusBox.innerHTML = "⚠️ <strong>Сначала выбери свободное время</strong> в календаре слева (кликни на любой оранжевый/свободный час).";
+        document.querySelector(".slots-panel")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      slotBanner.classList.remove("slot-error");
+
+      // 2. Проверка контакта и ранга (без пустых пробелов и 1-буквенного мусора)
+      if (contactVal.length < 3) {
+        statusBox.classList.add("warn");
+        statusBox.innerHTML = "⚠️ Укажи корректный Telegram (<code>@username</code>) или Discord (минимум 3 символа).";
+        document.getElementById("fContact").focus();
+        return;
+      }
+      if (faceitVal.length < 2) {
+        statusBox.classList.add("warn");
+        statusBox.innerHTML = "⚠️ Укажи ссылку на FACEIT или свой текущий ранг (например, <code>4 lvl</code>).";
+        document.getElementById("fFaceit").focus();
+        return;
+      }
+
+      // 3. Защита от случайного двойного клика (30 сек кулдаун)
+      if (Date.now() - lastSubmitTs < 30000) {
+        statusBox.classList.add("warn");
+        statusBox.innerHTML = "⏳ Заявка уже отправлена. Подожди 30 секунд перед повторной отправкой.";
+        return;
+      }
+
       const bookingId = "B" + Date.now();
       const payload = {
         id: bookingId,
-        contact: document.getElementById("fContact").value.trim(),
-        faceit: document.getElementById("fFaceit").value.trim(),
+        contact: contactVal,
+        faceit: faceitVal,
         course: document.getElementById("fCourse").value,
         payment: document.getElementById("fPayment").value,
         slot: slotHidden.value || "Не выбран (подберём в личке)",
@@ -363,6 +400,7 @@
             });
             if (!res.ok) throw new Error("Webhook error");
           }
+          lastSubmitTs = Date.now();
           statusBox.classList.add("ok");
           const botName = CFG.telegramBotUsername || "TimeTable_coachingBot";
           const tgDeepLink = `https://t.me/${encodeURIComponent(botName)}?start=${encodeURIComponent(bookingId)}`;
@@ -397,5 +435,63 @@
         statusBox.innerHTML = `✅ <strong>Заявка сформирована и скопирована в буфер!</strong><br>Пока Telegram-бот подключается, просто отправь скопированный текст тренеру на <a href="${CFG.links.funpay}" target="_blank" style="text-decoration:underline;color:#ff8224;">FunPay</a>.`;
       }
     });
+  }
+
+  // 9. Teaser waveform + Interactive Demo Modal ("Выход под два угла")
+  const wavePath = document.getElementById("teaserWaveBars");
+  if (wavePath) {
+    const heights = [6,12,18,9,24,14,28,11,20,30,16,8,22,26,14,19,29,12,9,21,15,25,11,17,8,13,20,10,16,7];
+    let d = "";
+    heights.forEach((h, i) => {
+      const x = 8 + i * 8.4;
+      d += `M${x} ${22 - h/2} V${22 + h/2} `;
+    });
+    wavePath.setAttribute("d", d.trim());
+  }
+
+  const demoModal = document.getElementById("demoModal");
+  const openDemoBtn = document.getElementById("openDemoBtn");
+  const closeDemoBtn = document.getElementById("closeDemoBtn");
+  const demoStage = document.getElementById("demoStage");
+  const demoStepTitle = document.getElementById("demoStepTitle");
+  const demoStepDesc = document.getElementById("demoStepDesc");
+  const demoNextBtn = document.getElementById("demoNextBtn");
+  const demoStepBtns = document.querySelectorAll(".demo-step-btn");
+
+  const DEMO_STEPS = [
+    {
+      title: "01. Ошибка: широкий выход сразу под Фонтан/Тёмную и Гробы",
+      desc: "Ты вываливаешься на открытое пространство, где тебя одновременно встречают и Фонтан / Тёмная (01), и Гробы (02). Даже с сильным аимом перестрелять кроссфайр вдвоём невозможно — это ошибка геометрии."
+    },
+    {
+      title: "02. Изолируем Фонтан / Тёмную («ёлочка»)",
+      desc: "Делаем короткий стрейф строго через A/D, оставляя Гробы (02) закрытыми за углом. Прицел уже стоит на уровне головы у Фонтана / Тёмной (01) — чистая дуэль 1-на-1."
+    },
+    {
+      title: "03. Сбрасываем и добираем Гробы",
+      desc: "После проверки Фонтана и Тёмной (01) делаем следующий шаг нарезки: переводим преэйм вправо и забираем Гробы (02) с чётким контр-стрейфом, не подставляясь под лишние углы."
+    }
+  ];
+
+  let demoStep = 0;
+  function setDemoStep(idx) {
+    demoStep = idx % DEMO_STEPS.length;
+    if (demoStage) demoStage.setAttribute("data-step", String(demoStep));
+    if (demoStepTitle) demoStepTitle.textContent = DEMO_STEPS[demoStep].title;
+    if (demoStepDesc) demoStepDesc.textContent = DEMO_STEPS[demoStep].desc;
+    demoStepBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.step) === demoStep));
+  }
+
+  if (demoModal && openDemoBtn) {
+    setDemoStep(0);
+    openDemoBtn.addEventListener("click", () => {
+      setDemoStep(0);
+      if (typeof demoModal.showModal === "function") demoModal.showModal();
+      else demoModal.setAttribute("open", "");
+    });
+    closeDemoBtn?.addEventListener("click", () => demoModal.close());
+    demoModal.addEventListener("click", e => { if (e.target === demoModal) demoModal.close(); });
+    demoStepBtns.forEach(b => b.addEventListener("click", () => setDemoStep(Number(b.dataset.step))));
+    demoNextBtn?.addEventListener("click", () => setDemoStep(demoStep + 1));
   }
 })();
