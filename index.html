@@ -74,7 +74,7 @@
 
         <div class="hero-action">
           <a href="#booking" class="btn btn-primary btn-lg">Выбрать время <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></a>
-          <div class="price-mini">~90 мин <span>/</span> от 350 ₽</div>
+          <div class="price-mini">~90 мин <span>/</span> 400 ₽</div>
         </div>
 
         <dl class="hero-metrics">
@@ -106,32 +106,22 @@
     </div>
   </section>
 
-  <!-- INTERACTIVE DEMO TEASER STRIP -->
-  <button type="button" class="teaser-strip" id="openDemoBtn" aria-haspopup="dialog" aria-controls="demoModal">
-    <div class="container teaser-inner">
-      <div class="teaser-preview" aria-hidden="true">
-        <svg viewBox="0 0 120 68" fill="none">
-          <rect width="120" height="68" fill="#141414"/>
-          <path d="M0 50 L44 26 L44 68 Z" fill="#1f1f1f"/>
-          <path d="M120 48 L78 24 L78 68 Z" fill="#1b1b1b"/>
-          <circle cx="46" cy="34" r="10" stroke="#ff560e" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <circle cx="76" cy="30" r="7" stroke="#faf9f6" stroke-width="1.2" stroke-opacity="0.6"/>
-          <line x1="60" y1="24" x2="60" y2="44" stroke="#ff560e" stroke-width="1.5"/>
-          <line x1="50" y1="34" x2="70" y2="34" stroke="#ff560e" stroke-width="1.5"/>
-        </svg>
-        <span class="teaser-play"><svg class="ico" aria-hidden="true"><use href="#ico-play"/></svg></span>
-      </div>
-      <div class="teaser-copy">
-        <span class="teaser-kicker">ИНТЕРАКТИВНЫЙ МИНИ-РАЗБОР • 3 ШАГА</span>
-        <strong>Выход под два угла — как нарезать «ёлочкой»</strong>
-      </div>
-      <svg class="teaser-wave" viewBox="0 0 260 44" aria-hidden="true">
-        <line x1="0" y1="22" x2="260" y2="22" stroke="#2f2f2f" stroke-width="1"/>
-        <path id="teaserWaveBars" stroke="#ff560e" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-      <span class="teaser-go">Открыть <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></span>
+  <!-- INTERACTIVE SHOWCASE STRIP -->
+  <div class="teaser-bar">
+    <div class="container">
+      <button type="button" class="teaser-card teaser-single" id="openDemoBtn" aria-haspopup="dialog" aria-controls="demoModal">
+        <div class="teaser-preview" aria-hidden="true">
+          <img src="demo-scene.jpg" alt="" class="teaser-thumb" onerror="this.style.display='none'">
+          <span class="teaser-play"><svg class="ico" aria-hidden="true"><use href="#ico-play"/></svg></span>
+        </div>
+        <div class="teaser-copy">
+          <span class="teaser-kicker">ИНТЕРАКТИВНЫЙ МИНИ-РАЗБОР • 3 ШАГА</span>
+          <strong>Выход под два угла — как нарезать «ёлочкой»</strong>
+        </div>
+        <span class="teaser-go">Открыть <svg class="ico" aria-hidden="true"><use href="#ico-out"/></svg></span>
+      </button>
     </div>
-  </button>
+  </div>
 
   <!-- 01. PAINS WITH 4 ARCHITECTURAL SVG MICRO-SCHEMAS -->
   <section class="chapter" id="pains">
@@ -855,16 +845,16 @@
       </svg>
 
       <div class="demo-cover" id="demoCover"></div>
-      <span class="demo-target t1">01<small>Фонтан / Тёмная</small></span>
-      <span class="demo-target t2">02<small>Гробы</small></span>
+      <span class="demo-target t1">02<small>Фонтан / Тёмная</small></span>
+      <span class="demo-target t2">01<small>Гробы</small></span>
       <span class="demo-crosshair" id="demoCrosshair"></span>
     </div>
 
     <div class="demo-controls">
       <div class="demo-steps-nav" id="demoStepsNav">
         <button type="button" class="demo-step-btn active" data-step="0">01. Ошибка: два угла сразу</button>
-        <button type="button" class="demo-step-btn" data-step="1">02. Изолируем Фонтан / Тёмную</button>
-        <button type="button" class="demo-step-btn" data-step="2">03. Добираем Гробы</button>
+        <button type="button" class="demo-step-btn" data-step="1">02. Стрейф под Гробы</button>
+        <button type="button" class="demo-step-btn" data-step="2">03. Стрейф под Фонтан / Тёмную</button>
       </div>
       <button type="button" class="btn btn-outline btn-sm" id="demoNextBtn">Дальше →</button>
     </div>
