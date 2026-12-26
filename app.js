@@ -1,6 +1,14 @@
 (() => {
   const CFG = window.SITE_CONFIG || {};
-  const ALL_HOURS = CFG.allHours || ["12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00"];
+  // Стартовые слоты: 12:00–21:00 (22:00 появляется «фантомом» справа, когда выбран 21:00)
+  const BASE_START_HOURS = (CFG.allHours || ["12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00"])
+    .filter(h => h !== "22:00");
+
+  function nextHour(hStr) {
+    const h = parseInt(String(hStr).split(":")[0], 10);
+    if (isNaN(h) || h >= 23) return "";
+    return `${String(h + 1).padStart(2, "0")}:00`;
+  }
 
   // Fallback расписание (если открыть index.html напрямую с диска без локального сервера)
   const FALLBACK_SLOTS = {
@@ -101,6 +109,23 @@
     });
   });
 
+  // 6.5 Reviews Lightbox
+  const lightbox = document.getElementById("reviewLightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxClose = document.getElementById("lightboxClose");
+  if (lightbox && lightboxImg) {
+    document.querySelectorAll("[data-lightbox]").forEach(el => {
+      el.addEventListener("click", () => {
+        lightboxImg.src = el.dataset.lightbox;
+        lightbox.classList.remove("hidden");
+      });
+    });
+    const closeLb = () => { lightbox.classList.add("hidden"); lightboxImg.src = ""; };
+    lightboxClose?.addEventListener("click", closeLb);
+    lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLb(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+  }
+
   // 7. Available Slots Window (7 days ahead, MSK)
   const DAYS_SHORT = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
   const MONTHS_SHORT = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
@@ -150,7 +175,7 @@
     return out;
   }
 
-  function getFreeHoursForDay(dayObj) {
+  function getRawOpenHoursSet(dayObj) {
     let base = [];
     if (slotsData.dateOverrides && Object.prototype.hasOwnProperty.call(slotsData.dateOverrides, dayObj.iso)) {
       base = slotsData.dateOverrides[dayObj.iso] || [];
@@ -162,7 +187,24 @@
         .filter(b => b.date === dayObj.iso)
         .map(b => b.time)
     );
-    return base.filter(h => !bookedForDay.has(h));
+    return {
+      openSet: new Set(base.filter(h => !bookedForDay.has(h))),
+      bookedSet: bookedForDay
+    };
+  }
+
+  // Возвращает только те стартовые слоты (12:00–21:00), где свободны 2 часа подряд (H и H+1).
+  // Одиночные «дырки» между занятыми окнами автоматически скрываются, а при отмене брони сами возвращаются.
+  function getFreeHoursForDay(dayObj) {
+    const { openSet, bookedSet } = getRawOpenHoursSet(dayObj);
+    return BASE_START_HOURS.filter(h => {
+      if (!openSet.has(h)) return false;
+      const nh = nextHour(h);
+      if (bookedSet.has(nh)) return false;
+      // Для 21:00 слот 22:00 — фантомный до 23:00 (главное, чтобы сам 22:00 не был занят бронью)
+      if (h === "21:00") return true;
+      return openSet.has(nh);
+    });
   }
 
   function renderSlots() {
@@ -185,20 +227,46 @@
 
     const currentDay = days.find(d => d.iso === activeDayIso) || days[0];
     const freeSet = new Set(getFreeHoursForDay(currentDay));
+    const isSelectedDay = selectedSlotDate === currentDay.iso;
+    const selectedNextHour = isSelectedDay && selectedSlotTime ? nextHour(selectedSlotTime) : "";
+
+    // Если выбран 21:00 — добавляем фантомный слот 22:00 справа для визуализации 2-часового блока
+    const displayHours = [...BASE_START_HOURS];
+    const showPhantom22 = isSelectedDay && selectedSlotTime === "21:00";
+    if (showPhantom22) {
+      displayHours.push("22:00");
+    }
 
     hoursGrid.innerHTML = "";
-    ALL_HOURS.forEach(hour => {
-      const isFree = freeSet.has(hour);
-      const slotKey = `${currentDay.label} (${currentDay.shortDay}), ${hour} МСК`;
+    displayHours.forEach(hour => {
+      const isPhantom = hour === "22:00";
+      const isSelected = isSelectedDay && selectedSlotTime === hour;
+      const isSelectedNext = isSelectedDay && selectedNextHour === hour;
+      const isFree = !isPhantom && freeSet.has(hour);
+      const endHour = nextHour(nextHour(hour));
+      const slotKey = `${currentDay.label} (${currentDay.shortDay}), ${hour}–${endHour} МСК (~90 мин)`;
+
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.textContent = hour;
-      btn.className = "hour-btn " + (isFree ? "free" : "busy");
-      if (selectedSlot === slotKey) btn.classList.add("selected");
-      if (!isFree) {
+      btn.innerHTML = isSelectedNext
+        ? `${hour} <small class="slot-plus">+2-й ч.</small>`
+        : hour;
+
+      if (isSelected) {
+        btn.className = "hour-btn free selected";
+      } else if (isSelectedNext) {
+        btn.className = "hour-btn selected-next" + (isPhantom ? " phantom" : "");
         btn.disabled = true;
-        btn.title = "Время недоступно";
+        btn.title = "Второй час выбранного занятия (бронируется вместе со стартовым слотом)";
+      } else if (isFree) {
+        btn.className = "hour-btn free";
       } else {
+        btn.className = "hour-btn busy";
+        btn.disabled = true;
+        btn.title = "Время недоступно (требуется 2 часа подряд)";
+      }
+
+      if (isFree && !isSelectedNext) {
         btn.addEventListener("click", () => {
           selectedSlot = slotKey;
           selectedSlotDate = currentDay.iso;
@@ -304,6 +372,8 @@
           if (selectedSlotDate && selectedSlotTime) {
             slotsData.bookedSlots = slotsData.bookedSlots || [];
             slotsData.bookedSlots.push({ date: selectedSlotDate, time: selectedSlotTime, status: "pending" });
+            const nh = nextHour(selectedSlotTime);
+            if (nh) slotsData.bookedSlots.push({ date: selectedSlotDate, time: nh, status: "pending" });
           }
           form.reset();
           selectedSlot = null;
