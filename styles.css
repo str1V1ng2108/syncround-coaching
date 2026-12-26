@@ -260,28 +260,58 @@ code {
   font-size: 0.74rem;
 }
 
-/* INTERACTIVE DEMO TEASER STRIP */
-.teaser-strip {
-  width: 100%;
-  display: block;
-  text-align: left;
+/* INTERACTIVE SHOWCASE STRIP (MICRO + 3D MACRO) */
+.teaser-bar {
   background: var(--bg-alt);
-  border: 0;
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
+}
+.teaser-dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.teaser-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  background: transparent;
+  border: 0;
   color: var(--ink);
   font-family: inherit;
-  padding: 20px 0;
+  padding: 20px 24px 20px 0;
   cursor: pointer;
   transition: background 0.18s;
 }
-.teaser-strip:hover { background: #141414; }
-.teaser-strip:hover .teaser-go { color: var(--accent); }
-.teaser-inner {
-  display: grid;
-  grid-template-columns: auto 1fr auto auto;
-  align-items: center;
-  gap: 24px;
+.teaser-card + .teaser-card {
+  border-left: 1px solid var(--rule);
+  padding: 20px 0 20px 24px;
+}
+.teaser-card:hover .teaser-go { color: var(--accent); }
+.teaser-card:hover .teaser-single {
+  padding: 20px 0;
+}
+.teaser-preview { border-color: var(--accent); }
+.teaser-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.72;
+}
+@media (max-width: 900px) {
+  .teaser-dual { grid-template-columns: 1fr; }
+  .teaser-card { padding: 16px 0; }
+  .teaser-card + .teaser-card {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding: 16px 0;
+  }
+}
+.teaser-single {
+  padding: 20px 0;
 }
 .teaser-preview {
   position: relative;
@@ -851,8 +881,8 @@ code {
   z-index: 2;
   transition: width 0.45s ease, left 0.45s ease;
 }
-.demo-stage[data-step="1"] .demo-cover { left: 52%; width: 48%; border-right: 0; border-left: 2px solid var(--accent); }
-.demo-stage[data-step="2"] .demo-cover { left: 0; width: 51%; border-right: 2px solid var(--accent); }
+.demo-stage[data-step="1"] .demo-cover { left: 0; width: 51%; border-right: 2px solid var(--accent); border-left: 0; }
+.demo-stage[data-step="2"] .demo-cover { left: 52%; width: 48%; border-right: 0; border-left: 2px solid var(--accent); }
 .demo-target {
   position: absolute;
   z-index: 3;
@@ -868,8 +898,8 @@ code {
 .demo-target small { display: block; color: var(--ink); font-weight: 500; font-size: 0.68rem; }
 .demo-target.t1 { left: 37%; top: 31%; }
 .demo-target.t2 { left: 54%; top: 32%; }
-.demo-stage[data-step="1"] .demo-target.t2 { opacity: 0.35; }
-.demo-stage[data-step="2"] .demo-target.t1 { opacity: 0.35; }
+.demo-stage[data-step="1"] .demo-target.t1 { opacity: 0.35; }
+.demo-stage[data-step="2"] .demo-target.t2 { opacity: 0.35; }
 .demo-crosshair {
   position: absolute;
   z-index: 4;
@@ -889,8 +919,8 @@ code {
 .demo-crosshair::before { left: 50%; top: 0; width: 2px; height: 100%; transform: translateX(-50%); }
 .demo-crosshair::after { top: 50%; left: 0; height: 2px; width: 100%; transform: translateY(-50%); }
 .demo-stage[data-step="0"] .demo-crosshair { left: 49%; top: 49%; }
-.demo-stage[data-step="1"] .demo-crosshair { left: 43.5%; top: 48.5%; }
-.demo-stage[data-step="2"] .demo-crosshair { left: 56.5%; top: 49.5%; }
+.demo-stage[data-step="1"] .demo-crosshair { left: 56.5%; top: 49.5%; }
+.demo-stage[data-step="2"] .demo-crosshair { left: 43.5%; top: 48.5%; }
 
 .demo-controls {
   display: flex;
@@ -916,6 +946,18 @@ code {
 .demo-caption { padding: 16px 20px 20px; }
 .demo-caption strong { display: block; font-size: 1rem; margin-bottom: 6px; color: var(--ink); }
 .demo-caption p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+/* 3D TACTICAL MODAL */
+.tactic3d-modal {
+  width: min(96vw, 1280px);
+  height: min(90vh, 780px);
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  background: #f4f3ef;
+  overflow: hidden;
+}
+.tactic3d-modal::backdrop { background: rgba(0, 0, 0, 0.88); backdrop-filter: blur(4px); }
+.tactic3d-modal iframe { width: 100%; height: 100%; border: 0; display: block; }
 
 /* FOOTER */
 .footer {
