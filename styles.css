@@ -673,31 +673,96 @@ code {
 .video-placeholder span { color: var(--muted); font-size: 0.88rem; max-width: 360px; }
 .video-hint { color: var(--orange); font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; margin-top: 4px; }
 
-/* 7. REVIEWS */
-.reviews-layout {
-  display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: 20px;
+/* 7. REVIEWS MASONRY & LIGHTBOX */
+.reviews-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 32px;
 }
-.review-placeholder-card, .funpay-card {
+.reviews-masonry {
+  column-count: 2;
+  column-gap: 18px;
+}
+.review-shot {
+  break-inside: avoid;
+  margin: 0 0 18px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 28px;
+  padding: 12px;
+  cursor: zoom-in;
+  transition: border-color 0.2s, transform 0.2s;
 }
-.rp-badge, .fp-label {
-  display: inline-block;
+.review-shot:hover {
+  border-color: rgba(255, 107, 0, 0.6);
+  transform: translateY(-2px);
+}
+.shot-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.shot-src {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
   font-weight: 700;
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+.shot-src.fp {
   color: var(--orange);
   background: var(--orange-soft);
-  padding: 4px 8px;
-  border-radius: 5px;
-  margin-bottom: 12px;
 }
-.review-placeholder-card h3, .funpay-card h3 { margin: 0 0 10px; font-size: 1.25rem; }
-.review-placeholder-card p, .funpay-card p { color: var(--muted); margin: 0 0 20px; font-size: 0.94rem; }
+.shot-src.tg {
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.14);
+}
+.review-shot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 9px;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(6, 7, 9, 0.9);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lightbox img {
+  max-width: min(92vw, 900px);
+  max-height: 86vh;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+.lightbox-close:hover { border-color: var(--orange); color: var(--orange); }
+@media (max-width: 820px) {
+  .reviews-masonry { column-count: 1; }
+}
 
 /* 8. BOOKING & SLOTS */
 .booking-grid {
@@ -792,6 +857,26 @@ code {
   background: var(--orange);
   color: #0b0c0e;
   border-color: var(--orange);
+}
+.hour-btn.selected-next {
+  background: rgba(255, 107, 0, 0.28);
+  color: var(--text);
+  border: 1px dashed var(--orange);
+  cursor: default;
+}
+.hour-btn.phantom {
+  animation: phantomFade 0.22s ease;
+}
+.slot-plus {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--orange);
+  margin-top: 2px;
+}
+@keyframes phantomFade {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 .hour-btn.busy {
   background: #121419;
